@@ -155,7 +155,7 @@
       position: absolute;
       inset: 0;
       border-radius: 1.5rem;
-      box-shadow: inset 0 0 38px 12px rgba(6, 9, 19, 0.55);
+      box-shadow: inset 0 0 38px 12px rgba(6, 9, 19, 0.45);
       pointer-events: none;
     }
     .frame-neon {
@@ -173,7 +173,7 @@
       position: absolute;
       inset: 0;
       border-radius: 1.5rem;
-      background: radial-gradient(circle at 50% 42%, transparent 44%, rgba(6, 9, 19, 0.88) 100%);
+      background: radial-gradient(circle at 50% 42%, transparent 48%, rgba(6, 9, 19, 0.85) 100%);
       pointer-events: none;
     }
     .frame-glass {
@@ -209,16 +209,6 @@
     @keyframes voiceWave {
       0% { height: 6px; opacity: 0.5; }
       100% { height: 28px; opacity: 1; }
-    }
-
-    .voice-orb-pulse {
-      box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.7);
-      animation: orbPulse 1.5s infinite;
-    }
-    @keyframes orbPulse {
-      0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(var(--accent-rgb), 0); }
-      100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
     }
 
     /* SQL Syntax Highlighting */
@@ -273,7 +263,6 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <!-- CLI Terminal Button -->
           <button onclick="openTerminalModal()" title="Interactive CLI Terminal"
                   class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-mono text-accent border border-theme hover:border-sky-400/60 transition-all cursor-pointer"
                   style="background: var(--bg-secondary);">
@@ -281,7 +270,6 @@
             <span class="hidden md:inline">CLI</span>
           </button>
 
-          <!-- Command Palette -->
           <button onclick="openCommandPalette()" title="Command Palette (Ctrl+K)"
                   class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-mono text-theme-secondary border border-theme hover:border-sky-400/50 transition-all cursor-pointer"
                   style="background: var(--bg-secondary);">
@@ -289,14 +277,12 @@
             <kbd class="text-[10px] text-theme-muted">Ctrl+K</kbd>
           </button>
 
-          <!-- Owner Studio & Settings -->
-          <button onclick="toggleOwnerStudio('visuals')" title="Owner Studio & Settings"
+          <button onclick="toggleOwnerStudio()" title="Owner Studio & Settings"
                   class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-semibold text-slate-950 bg-accent-gradient hover:opacity-95 transition-all cursor-pointer">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Owner Studio</span>
+            <span class="hidden sm:inline">Theme &amp; Studio</span>
           </button>
 
-          <!-- Mobile Menu -->
           <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-xl border border-theme text-theme-secondary cursor-pointer" style="background: var(--bg-secondary);">
             <i data-lucide="menu" class="w-4 h-4"></i>
           </button>
@@ -336,13 +322,13 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
-          <!-- LEFT: 3D-Tilt Painterly Portrait Card -->
+          <!-- LEFT: 3D-Tilt Painterly Portrait Card (ak.jpeg permanently linked) -->
           <div class="lg:col-span-5 flex flex-col items-center">
             <div class="portrait-tilt-wrapper w-full max-w-sm">
               <div id="portrait-card" class="portrait-card frame-painterly">
                 <div class="portrait-inner relative rounded-[1.5rem] overflow-hidden bg-slate-900 aspect-[4/5]">
-                  <!-- Default Avatar before upload -->
-                  <div id="default-avatar" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-800 via-slate-900 to-[#060913] p-6 text-center">
+                  <!-- Fallback Avatar if image ever fails to load -->
+                  <div id="default-avatar" class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-b from-slate-800 via-slate-900 to-[#060913] p-6 text-center">
                     <div class="w-32 h-32 rounded-full bg-accent-gradient p-1 mb-5 shadow-2xl">
                       <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
                         <span class="font-mono text-4xl font-extrabold shine-text">AKS</span>
@@ -350,25 +336,20 @@
                     </div>
                     <h3 class="text-xl font-bold text-white">Ajay Kumar Sidam</h3>
                     <p class="text-xs font-mono text-accent mt-1">Data Analyst &amp; Junior Data Scientist</p>
-                    <p class="text-xs text-slate-400 mt-4 max-w-[230px] leading-relaxed">
-                      Upload your photo below — saved permanently in IndexedDB with smooth painterly lighting.
-                    </p>
                   </div>
 
-                  <!-- Uploaded Real Portrait -->
-                  <img id="user-portrait-img" src="" alt="Ajay Kumar Sidam" class="hidden w-full h-full object-cover object-top painterly-img" />
+                  <!-- Permanent GitHub Hosted Portrait -->
+                  <img id="user-portrait-img" src="ak.jpeg" alt="Ajay Kumar Sidam"
+                       onerror="this.classList.add('hidden'); document.getElementById('default-avatar').classList.remove('hidden'); document.getElementById('default-avatar').classList.add('flex');"
+                       class="w-full h-full object-cover object-top painterly-img" />
 
-                  <!-- Bottom Action Strip -->
+                  <!-- Bottom Location Strip -->
                   <div class="absolute bottom-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10">
                     <div class="flex items-center gap-2 min-w-0">
                       <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent-2);"></span>
                       <span class="text-xs font-mono text-slate-200 truncate">Hyderabad, IN</span>
                     </div>
-                    <label for="quick-portrait-upload" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold text-slate-950 bg-accent-gradient hover:opacity-90 cursor-pointer shrink-0">
-                      <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                      Upload Photo
-                    </label>
-                    <input id="quick-portrait-upload" type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
+                    <span class="text-[11px] font-mono text-accent">B.Tech CSE '26</span>
                   </div>
                 </div>
               </div>
@@ -415,13 +396,9 @@
                 <i data-lucide="mic" class="w-4 h-4"></i>
                 Ask Ajay AI (Voice)
               </button>
-              <button onclick="downloadRealResume()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm text-theme-primary border border-theme hover:border-sky-400/60 cursor-pointer" style="background: var(--bg-secondary);">
-                <i data-lucide="download" class="w-4 h-4 text-accent"></i>
-                Download Real Resume
-              </button>
-              <button onclick="openResumePreviewModal()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm text-theme-secondary border border-theme hover:text-accent cursor-pointer" style="background: var(--bg-secondary);">
-                <i data-lucide="file-text" class="w-4 h-4 text-accent-2"></i>
-                Preview Resume
+              <button onclick="openResumePreviewModal()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm text-theme-primary border border-theme hover:border-sky-400/60 cursor-pointer" style="background: var(--bg-secondary);">
+                <i data-lucide="file-text" class="w-4 h-4 text-accent"></i>
+                View &amp; Print Resume
               </button>
               <a href="#case-studies" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm text-theme-secondary border border-theme hover:text-accent" style="background: var(--bg-secondary);">
                 <i data-lucide="cpu" class="w-4 h-4 text-purple-400"></i>
@@ -431,7 +408,7 @@
           </div>
         </div>
 
-        <!-- REAL KPI METRIC STRIP (Strictly Verified Resume Metrics) -->
+        <!-- REAL KPI METRIC STRIP -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <div class="glass-card rounded-2xl p-5 flex items-start gap-3.5">
             <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(var(--accent-rgb), 0.14);">
@@ -485,14 +462,13 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-accent-2">Gemini-Powered Voice Concierge</span>
+            <span class="font-mono text-xs uppercase tracking-widest text-accent-2">Interactive Voice Concierge</span>
             <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Ask Ajay AI (Interactive Voice &amp; Search)</h2>
-            <p class="text-theme-muted mt-2 max-w-2xl">Click any mandatory question below, type your own, or use your microphone. Ajay AI answers strictly from verified resume facts with live voice synthesis.</p>
+            <p class="text-theme-muted mt-2 max-w-2xl">Click any question below, type your own, or use your microphone. Ajay AI answers from verified resume facts with live voice synthesis.</p>
           </div>
 
           <!-- Voice Controls -->
           <div class="flex flex-wrap items-center gap-2.5">
-            <!-- Crisp vs Deep Dive Mode Toggle -->
             <div class="inline-flex items-center p-1 rounded-xl border border-theme text-xs font-mono" style="background: var(--bg-secondary);">
               <button type="button" id="mode-crisp-btn" onclick="setAIDepthMode('crisp')" class="px-2.5 py-1 rounded-lg font-bold bg-accent-gradient text-slate-950 transition-all cursor-pointer">
                 Mode: Crisp
@@ -517,7 +493,6 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5 sm:p-7">
-          <!-- Mandatory One-Click Quick Question Pills -->
           <div class="mb-5">
             <div class="text-xs font-mono text-theme-muted uppercase tracking-wider mb-2.5">One-Click Voice Questions (Click to Ask &amp; Listen):</div>
             <div class="flex flex-wrap gap-2">
@@ -530,7 +505,6 @@
             </div>
           </div>
 
-          <!-- Search + Voice Mic Input -->
           <form onsubmit="handleCustomAIQuestion(event)" class="flex flex-col sm:flex-row gap-3 mb-6">
             <div class="relative flex-1">
               <i data-lucide="sparkles" class="w-4 h-4 text-accent absolute left-4 top-1/2 -translate-y-1/2"></i>
@@ -541,765 +515,331 @@
                 <i data-lucide="mic" class="w-4 h-4"></i>
               </button>
             </div>
-            <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-accent-gradient text-slate-950 hover:opacity-95 cursor-pointer shrink-0">
-              <i data-lucide="send" class="w-4 h-4"></i>
+            <button type="submit" class="px-6 py-3.5 rounded-xl font-bold text-sm bg-accent-gradient text-slate-950 hover:opacity-95 cursor-pointer shrink-0">
               Ask AI
             </button>
           </form>
 
-          <!-- AI Response & Live Voice Visualizer Panel -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <!-- Voice Orb & Waveform -->
-            <div class="lg:col-span-3 rounded-2xl border border-theme p-5 flex flex-col items-center justify-center text-center" style="background: var(--bg-primary);">
-              <div id="voice-orb" class="w-16 h-16 rounded-full bg-accent-gradient flex items-center justify-center text-slate-950 mb-4 transition-all">
-                <i data-lucide="volume-2" class="w-7 h-7"></i>
-              </div>
-              <div id="voice-waveform" class="flex items-center justify-center gap-1.5 h-8 mb-3">
-                <span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span>
-                <span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span>
-              </div>
-              <span id="voice-status" class="text-xs font-mono text-theme-muted">Ready to Speak</span>
-            </div>
-
-            <!-- Answer Text & Direct Forward to Ajay -->
-            <div class="lg:col-span-9 rounded-2xl border border-theme p-5 sm:p-6 flex flex-col justify-between" style="background: var(--bg-primary);">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span id="ai-active-q" class="text-xs font-mono text-accent">Ajay AI Concierge • Crisp Mode (Zero Fluff)</span>
-                  <button onclick="replayLastAnswer()" class="inline-flex items-center gap-1.5 text-xs font-mono text-theme-secondary hover:text-accent cursor-pointer">
-                    <i data-lucide="play" class="w-3.5 h-3.5"></i> Replay Voice
-                  </button>
+          <!-- AI Response Box -->
+          <div class="rounded-2xl border border-theme p-5" style="background: var(--bg-primary);">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <div id="voice-visualizer" class="flex items-center gap-1 h-7 px-2.5 rounded-lg border border-theme" style="background: var(--bg-secondary);">
+                  <span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span>
+                  <span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span>
                 </div>
-                <div id="ai-answer-box" class="text-sm sm:text-base text-theme-secondary leading-relaxed min-h-[96px]">
-                  Ask anything about Ajay Kumar Sidam. Answers are strictly 1–2 crisp sentences by default—switch to Deep Dive or ask "explain in detail" for full breakdowns.
-                </div>
+                <span id="ai-status-label" class="font-mono text-xs text-accent">Ready • Click a prompt above</span>
               </div>
-
-              <div class="mt-5 pt-4 border-t border-theme flex flex-wrap items-center justify-between gap-3">
-                <span class="text-[11px] font-mono text-theme-muted">Want Ajay to personally follow up on this question?</span>
-                <button onclick="forwardQuestionToAjay()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border border-theme text-accent-2 hover:border-emerald-400 cursor-pointer" style="background: var(--bg-secondary);">
-                  <i data-lucide="forward" class="w-3.5 h-3.5"></i>
-                  Forward This Question to Ajay
-                </button>
-              </div>
+              <button onclick="replayLastAIResponse()" class="text-xs font-mono text-theme-secondary hover:text-accent inline-flex items-center gap-1 cursor-pointer">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Replay
+              </button>
             </div>
+            <p id="ai-response-text" class="text-sm sm:text-base text-theme-secondary leading-relaxed">
+              Hello! I am Ajay Kumar Sidam's AI Career Concierge. Ask me about his 60% ETL time reduction at Q Spider, his AI-Powered BI &amp; SQL Analytics Tool, his Flutter GPS Food Donation app, or why he is ready to make an immediate impact as a Data Analyst or Junior Data Scientist.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. TWO ADVANCED INTERACTIVE REAL CASE-STUDY SIMULATORS (REAL PROJECTS ONLY) -->
+    <!-- 4. LIVE CASE STUDIES -->
     <section id="case-studies" class="py-20 border-b border-theme">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-accent">Real Projects Only (2 Production Case Studies)</span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Interactive Real Case-Study Simulators</h2>
-          </div>
-
-          <!-- Project Switcher Tabs -->
-          <div class="flex flex-wrap gap-2">
-            <button id="tab-case-1" onclick="switchCaseStudy(1)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-accent-gradient text-slate-950 cursor-pointer">
-              1. AI-Powered BI &amp; SQL Tool
-            </button>
-            <button id="tab-case-2" onclick="switchCaseStudy(2)" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-theme text-theme-secondary hover:text-accent cursor-pointer" style="background: var(--bg-secondary);">
-              2. Food Donation App (Flutter + GPS)
-            </button>
-          </div>
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">Production Engineering &amp; Analytics</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Live Case Studies</h2>
+          <p class="text-theme-muted mt-2">Real-world systems engineered from problem statement to validated deployment metrics.</p>
         </div>
 
-        <!-- CASE STUDY 1: AI-POWERED BI & SQL ANALYTICS WORKBENCH -->
-        <div id="case-study-1" class="glass-card rounded-2xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Case Study 1 -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="text-xs font-mono text-accent-2">Mar 2026 – Present • Python, SQL, Power BI</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-theme-primary mt-1">AI-Powered Business Intelligence &amp; SQL Analytics Tool</h3>
-            </div>
-            <span class="px-3 py-1 rounded-full text-xs font-mono text-accent-2 border border-theme" style="background: var(--bg-secondary);">100% SQL Execution Accuracy</span>
-          </div>
-
-          <!-- Pipeline Step Indicator -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6 text-xs font-mono">
-            <div class="p-2.5 rounded-xl border border-theme flex items-center gap-2" style="background: var(--bg-primary);"><span class="w-2 h-2 rounded-full bg-sky-400"></span>1. NLP Intent Parse</div>
-            <div class="p-2.5 rounded-xl border border-theme flex items-center gap-2" style="background: var(--bg-primary);"><span class="w-2 h-2 rounded-full bg-purple-400"></span>2. Schema Validation</div>
-            <div class="p-2.5 rounded-xl border border-theme flex items-center gap-2" style="background: var(--bg-primary);"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>3. SQL CTE Generation</div>
-            <div class="p-2.5 rounded-xl border border-theme flex items-center gap-2" style="background: var(--bg-primary);"><span class="w-2 h-2 rounded-full bg-amber-400"></span>4. Live KPI Render</div>
-          </div>
-
-          <form onsubmit="handleCustomSQL(event)" class="flex flex-col sm:flex-row gap-3 mb-4">
-            <input id="nl-query-input" type="text" value="Show monthly revenue growth by region"
-                   class="flex-1 px-4 py-3 rounded-xl border border-theme text-sm text-theme-primary focus:outline-none" style="background: var(--bg-primary);" />
-            <button type="submit" class="px-5 py-3 rounded-xl text-sm font-bold bg-accent-gradient text-slate-950 cursor-pointer shrink-0">Generate &amp; Run SQL</button>
-          </form>
-
-          <div class="flex flex-wrap gap-2 mb-6">
-            <button onclick="runSQLPreset('revenue')" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-theme text-accent cursor-pointer" style="background: var(--bg-secondary);">Monthly revenue by region</button>
-            <button onclick="runSQLPreset('customers')" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-theme text-theme-secondary hover:text-accent cursor-pointer" style="background: var(--bg-secondary);">Top 5 customers by LTV</button>
-            <button onclick="runSQLPreset('churn')" class="px-3 py-1.5 rounded-lg text-xs font-mono border border-theme text-theme-secondary hover:text-accent cursor-pointer" style="background: var(--bg-secondary);">Churn risk segments</button>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="rounded-xl bg-[#050810] border border-slate-800 overflow-hidden flex flex-col">
-              <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800 text-xs font-mono text-slate-400">
-                <span>validated_query.sql</span>
-                <button onclick="copyGeneratedSQL()" class="hover:text-accent cursor-pointer">Copy SQL</button>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold" style="background: rgba(var(--accent-rgb), 0.14); color: var(--accent);">AI + BI + SQL</span>
+                <span class="font-mono text-xs text-accent-2">100% SQL Accuracy</span>
               </div>
-              <pre id="sql-output" class="p-4 text-xs font-mono leading-relaxed text-slate-200 overflow-x-auto flex-1"></pre>
-              <div class="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex justify-between text-xs font-mono">
-                <span class="text-accent-2">✓ Validated (100% Accuracy)</span>
-                <span id="stat-time" class="text-slate-400">38 ms</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-theme-primary mb-3">AI-Powered BI &amp; SQL Analytics Tool</h3>
+              <p class="text-sm text-theme-secondary leading-relaxed mb-5">
+                Engineered a natural-language business intelligence engine that translates plain-English stakeholder questions into validated SQL queries, executes them safely against relational databases, and auto-renders interactive KPI visuals.
+              </p>
+
+              <!-- Interactive SQL Demo Box -->
+              <div class="rounded-xl p-4 border border-theme font-mono text-xs mb-5 overflow-x-auto" style="background: var(--bg-primary);">
+                <div class="flex items-center justify-between text-theme-muted mb-2">
+                  <span>// Live Query Pipeline Preview</span>
+                  <button onclick="runDemoSQL()" class="px-2.5 py-1 rounded bg-accent-gradient text-slate-950 font-bold text-[11px] cursor-pointer">Run Query</button>
+                </div>
+                <pre class="leading-relaxed"><span class="sql-kw">SELECT</span> region, <span class="sql-fn">COUNT</span>(order_id) <span class="sql-kw">AS</span> orders, <span class="sql-fn">ROUND</span>(<span class="sql-fn">SUM</span>(revenue), 2) <span class="sql-kw">AS</span> total_rev
+<span class="sql-kw">FROM</span> sales_analytics
+<span class="sql-kw">WHERE</span> quarter = <span class="sql-str">'Q4-2025'</span>
+<span class="sql-kw">GROUP BY</span> region <span class="sql-kw">ORDER BY</span> total_rev <span class="sql-kw">DESC</span>;</pre>
+                <div id="sql-demo-output" class="mt-2.5 pt-2.5 border-t border-theme text-accent-2">
+                  Status: Validated AST • Ready to execute
+                </div>
               </div>
             </div>
-            <div class="rounded-xl border border-theme p-5 flex flex-col" style="background: var(--bg-primary);">
-              <div class="flex justify-between items-center mb-3">
-                <h4 id="chart-title" class="font-bold text-sm text-theme-primary">Monthly Revenue Growth by Region</h4>
-                <span class="text-[11px] font-mono text-accent-2">LIVE KPI</span>
-              </div>
-              <div class="relative w-full h-64 flex-1"><canvas id="biChart"></canvas></div>
+
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-theme-muted">
+              <span class="px-2.5 py-1 rounded-lg border border-theme">Python</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">SQL</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">LLM Prompting</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">Power BI Logic</span>
             </div>
           </div>
-        </div>
 
-        <!-- CASE STUDY 2: LOCATION-BASED FOOD DONATION MOBILE APP SIMULATOR -->
-        <div id="case-study-2" class="hidden glass-card rounded-2xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <!-- Case Study 2 -->
+          <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <span class="text-xs font-mono text-accent">Aug 2025 – Feb 2026 • Flutter, Firebase, Google Maps API</span>
-              <h3 class="text-xl sm:text-2xl font-bold text-theme-primary mt-1">Location-Based Food Donation Mobile Application</h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="advanceFoodSimStep()" class="px-4 py-2 rounded-xl text-xs font-bold bg-accent-gradient text-slate-950 cursor-pointer">Next Live Step →</button>
-              <button onclick="resetFoodSim()" class="px-3 py-2 rounded-xl text-xs font-mono border border-theme text-theme-secondary cursor-pointer" style="background: var(--bg-secondary);">Reset</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Interactive Hyderabad GPS Map Canvas -->
-            <div class="lg:col-span-7 rounded-2xl border border-theme overflow-hidden relative bg-[#07101f]">
-              <div class="absolute top-3 left-3 z-10 px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-700 text-xs font-mono text-sky-400">
-                Hyderabad Live GPS • <span id="gps-distance">3.8 km</span> • ETA <span id="gps-eta">11 min</span>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold" style="background: rgba(var(--accent2-rgb), 0.14); color: var(--accent-2);">FLUTTER + GPS + SOCIAL IMPACT</span>
+                <span class="font-mono text-xs text-accent">Real-Time Geo Routing</span>
               </div>
-              <canvas id="food-map-canvas" class="w-full h-72 sm:h-80 block"></canvas>
-            </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-theme-primary mb-3">Location-Based Food Donation App</h3>
+              <p class="text-sm text-theme-secondary leading-relaxed mb-5">
+                Built a cross-platform mobile application connecting restaurants, event hosts, and households with nearby NGOs and shelters using real-time GPS coordinates, food freshness timers, and structured relational tracking.
+              </p>
 
-            <!-- Firebase Push Notification & 4-Step Tracker -->
-            <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-              <div class="space-y-2.5" id="food-steps-list">
-                <div id="fstep-1" class="p-3.5 rounded-xl border border-sky-400/60 bg-sky-500/10 flex items-center gap-3">
-                  <span class="w-7 h-7 rounded-full bg-accent-gradient text-slate-950 font-mono font-bold text-xs flex items-center justify-center">1</span>
-                  <div>
-                    <div class="text-sm font-bold text-theme-primary">Food Posted by Donor</div>
-                    <div class="text-xs text-theme-muted">Madhapur Restaurant • 25 Fresh Meal Packs</div>
-                  </div>
+              <div class="rounded-xl p-4 border border-theme text-xs space-y-2.5 mb-5" style="background: var(--bg-primary);">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-theme-muted">Geolocation Matching</span>
+                  <span class="font-mono text-accent-2 font-semibold">Haversine Radius &amp; Live Maps</span>
                 </div>
-                <div id="fstep-2" class="p-3.5 rounded-xl border border-theme opacity-60 flex items-center gap-3" style="background: var(--bg-primary);">
-                  <span class="w-7 h-7 rounded-full border border-theme text-theme-secondary font-mono font-bold text-xs flex items-center justify-center">2</span>
-                  <div>
-                    <div class="text-sm font-bold text-theme-primary">Nearby Receiver Matched</div>
-                    <div class="text-xs text-theme-muted">Hitech City NGO Shelter (3.8 km away)</div>
-                  </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-theme-muted">Backend &amp; Persistence</span>
+                  <span class="font-mono text-theme-primary">Firebase / Relational Schema</span>
                 </div>
-                <div id="fstep-3" class="p-3.5 rounded-xl border border-theme opacity-60 flex items-center gap-3" style="background: var(--bg-primary);">
-                  <span class="w-7 h-7 rounded-full border border-theme text-theme-secondary font-mono font-bold text-xs flex items-center justify-center">3</span>
-                  <div>
-                    <div class="text-sm font-bold text-theme-primary">Live GPS Routing Active</div>
-                    <div class="text-xs text-theme-muted">Google Maps API real-time telemetry</div>
-                  </div>
-                </div>
-                <div id="fstep-4" class="p-3.5 rounded-xl border border-theme opacity-60 flex items-center gap-3" style="background: var(--bg-primary);">
-                  <span class="w-7 h-7 rounded-full border border-theme text-theme-secondary font-mono font-bold text-xs flex items-center justify-center">4</span>
-                  <div>
-                    <div class="text-sm font-bold text-theme-primary">Pickup Completed</div>
-                    <div class="text-xs text-theme-muted">Firebase Cloud Messaging confirmation sent</div>
-                  </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-theme-muted">Impact Focus</span>
+                  <span class="font-mono text-accent">Zero-Waste Rapid Pickup Dispatch</span>
                 </div>
               </div>
+            </div>
 
-              <!-- Live Firebase Notification Preview -->
-              <div class="p-4 rounded-xl border border-theme" style="background: var(--bg-primary);">
-                <div class="flex items-center gap-2 text-[11px] font-mono text-amber-400 mb-1">
-                  <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> FIREBASE PUSH NOTIFICATION
-                </div>
-                <p id="firebase-notif-text" class="text-xs sm:text-sm text-theme-secondary">
-                  [Donor Posted] 25 fresh meal packs available at Madhapur. Scanning nearby verified receivers...
-                </p>
-              </div>
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-theme-muted">
+              <span class="px-2.5 py-1 rounded-lg border border-theme">Flutter</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">Dart</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">GPS / Maps API</span>
+              <span class="px-2.5 py-1 rounded-lg border border-theme">Firebase</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. REAL B.TECH INTERNSHIPS & WORK EXPERIENCE -->
+    <!-- 5. INTERNSHIPS & CERTIFICATIONS -->
     <section id="internships" class="py-20 border-b border-theme">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <span class="font-mono text-xs uppercase tracking-widest text-accent">Strictly Real Experience</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Internships &amp; Engineering Experience</h2>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent-2">Verified Experience &amp; Credentials</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Internships &amp; Certifications</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
-          <!-- Internship 1 -->
-          <div class="glass-card rounded-2xl p-6 sm:p-7 border-t-4" style="border-top-color: var(--accent-2);">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-mono text-accent-2 border border-theme" style="background: var(--bg-secondary);">Jun 2026 – Present</span>
-              <span class="text-xs font-mono text-theme-muted">Data Science Internship</span>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs text-accent font-bold">PYTHON &amp; DATA SCIENCE INTERN</span>
+              <span class="font-mono text-xs text-theme-muted">Q Spider</span>
             </div>
-            <h3 class="text-xl font-bold text-theme-primary">Python &amp; Data Science Intern</h3>
-            <p class="text-accent font-semibold text-sm mb-4">Q Spider</p>
-            <ul class="space-y-2.5 text-sm text-theme-secondary leading-relaxed">
-              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-2 shrink-0 mt-0.5"></i><span>Built automated data cleaning, manipulation, and transformation scripts in Python (Pandas, NumPy) and Jupyter Notebook, cutting manual data preparation time by <strong class="text-theme-primary">60%</strong>.</span></li>
-              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-2 shrink-0 mt-0.5"></i><span>Wrote SQL data extraction queries (Joins, CTEs, Aggregate Functions) to run Exploratory Data Analysis (EDA), build Scikit-learn predictive models, and deliver interactive Power BI KPI dashboards.</span></li>
+            <h3 class="text-lg font-bold text-theme-primary mb-2">Automated Data Prep &amp; Exploratory Analytics</h3>
+            <ul class="text-sm text-theme-secondary space-y-2 list-disc list-inside">
+              <li>Built reusable Python ETL &amp; cleaning scripts using <strong class="text-theme-primary">Pandas and NumPy</strong>, cutting manual data preparation time by <strong class="text-accent">60%</strong>.</li>
+              <li>Performed statistical profiling, missing-value imputation, and feature engineering for downstream ML models.</li>
             </ul>
           </div>
 
-          <!-- Internship 2 (B.Tech Mobile App Development) -->
-          <div class="glass-card rounded-2xl p-6 sm:p-7 border-t-4" style="border-top-color: var(--accent);">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-3 py-1 rounded-full text-xs font-mono text-accent border border-theme" style="background: var(--bg-secondary);">May 2025 – Mar 2026</span>
-              <span class="text-xs font-mono text-theme-muted">B.Tech Mobile App Internship</span>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs text-accent-2 font-bold">MOBILE APP DEVELOPMENT INTERN</span>
+              <span class="font-mono text-xs text-theme-muted">Black Bucks &amp; Sandspace Tech</span>
             </div>
-            <h3 class="text-xl font-bold text-theme-primary">Software Engineer (Mobile Application Development)</h3>
-            <p class="text-accent font-semibold text-sm mb-4">Black Bucks &amp; Sandspace Technology</p>
-            <ul class="space-y-2.5 text-sm text-theme-secondary leading-relaxed">
-              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i><span>Developed and tested mobile application modules in Agile sprints using Git and GitHub, ensuring clean version control, API integration, and technical documentation.</span></li>
-              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i><span>Analyzed application logs and relational database queries to resolve runtime bottlenecks and maintain reliable real-time data synchronization.</span></li>
+            <h3 class="text-lg font-bold text-theme-primary mb-2">Production Mobile Apps &amp; Database Optimization</h3>
+            <ul class="text-sm text-theme-secondary space-y-2 list-disc list-inside">
+              <li>Developed responsive mobile workflows and optimized relational database queries for faster data retrieval.</li>
+              <li>Analyzed live production application logs to diagnose bottlenecks and improve user reliability.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Education & Certifications -->
-        <div class="glass-card rounded-2xl p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(var(--accent-rgb), 0.15);">
-              <i data-lucide="graduation-cap" class="w-6 h-6 text-accent"></i>
-            </div>
-            <div>
-              <h3 class="text-lg font-bold text-theme-primary">B.Tech in Computer Science and Engineering</h3>
-              <p class="text-sm text-theme-secondary">Lingaya's Institute of Management and Technology (JNTUK)</p>
-            </div>
-          </div>
-          <div class="flex gap-2.5 text-xs font-mono">
-            <span class="px-3 py-1.5 rounded-xl border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Graduated: 2026</span>
-            <span class="px-3 py-1.5 rounded-xl border border-theme text-accent-2 font-bold" style="background: var(--bg-secondary);">CGPA: 7.0 / 10</span>
-          </div>
-        </div>
-
+        <!-- 4 Industry Certifications -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="glass-card rounded-xl p-4"><span class="text-[11px] font-mono text-accent">IBM</span><h4 class="font-bold text-sm text-theme-primary mt-1">Data Science Professional Certification</h4></div>
-          <div class="glass-card rounded-xl p-4"><span class="text-[11px] font-mono text-accent-2">NASSCOM</span><h4 class="font-bold text-sm text-theme-primary mt-1">Exploratory Data Analysis</h4></div>
-          <div class="glass-card rounded-xl p-4"><span class="text-[11px] font-mono text-purple-400">NPTEL</span><h4 class="font-bold text-sm text-theme-primary mt-1">Cloud Computing</h4></div>
-          <div class="glass-card rounded-xl p-4"><span class="text-[11px] font-mono text-amber-400">NPTEL</span><h4 class="font-bold text-sm text-theme-primary mt-1">Internet of Things (IoT)</h4></div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="font-mono text-[11px] text-accent mb-1">IBM</div>
+            <div class="font-bold text-sm text-theme-primary">Data Science &amp; Python Analytics</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="font-mono text-[11px] text-accent-2 mb-1">NASSCOM FutureSkills</div>
+            <div class="font-bold text-sm text-theme-primary">Data Analytics &amp; Visualization</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="font-mono text-[11px] text-purple-400 mb-1">NPTEL (IIT)</div>
+            <div class="font-bold text-sm text-theme-primary">Python for Data Science</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="font-mono text-[11px] text-amber-400 mb-1">NPTEL (IIT)</div>
+            <div class="font-bold text-sm text-theme-primary">Database Management Systems (SQL)</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. TECHNICAL SKILLS & SKILL PROFICIENCY RADAR -->
+    <!-- 6. SKILLS & INTERACTIVE RADAR -->
     <section id="skills" class="py-20 border-b border-theme">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <span class="font-mono text-xs uppercase tracking-widest text-accent">Verified Stack</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Technical Skills &amp; Proficiency Radar</h2>
+          <span class="font-mono text-xs uppercase tracking-widest text-accent">Technical Architecture</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Skills &amp; Competency Radar</h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          <!-- Radar Chart -->
-          <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col">
-            <h3 class="font-bold text-base text-theme-primary mb-1">Core Competency Radar</h3>
-            <p class="text-xs text-theme-muted mb-4">Python/ML • SQL/DB • Power BI/Excel • Mobile/Flutter • Cloud/Git</p>
-            <div class="relative w-full h-72 flex-1"><canvas id="radarChart"></canvas></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 glass-card rounded-2xl p-6">
+            <canvas id="skillsRadarChart" class="max-h-80"></canvas>
           </div>
 
-          <!-- 3 Skill Categories -->
-          <div class="lg:col-span-7 grid grid-cols-1 gap-4">
+          <div class="lg:col-span-6 space-y-4">
             <div class="glass-card rounded-2xl p-5">
-              <h4 class="font-bold text-sm text-accent font-mono mb-3">PROGRAMMING &amp; SQL</h4>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Python</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Pandas</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">NumPy</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Matplotlib</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Scikit-learn</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent-2" style="background: var(--bg-secondary);">Oracle SQL</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent-2" style="background: var(--bg-secondary);">Joins &amp; Subqueries</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent-2" style="background: var(--bg-secondary);">CTEs &amp; Window Functions</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Query Optimization</span>
-              </div>
+              <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-2">Programming &amp; Data Manipulation</h3>
+              <p class="text-sm text-theme-secondary">Python (Pandas, NumPy, Scikit-Learn), SQL (PostgreSQL, MySQL, Joins, CTEs, Window Functions), Dart</p>
             </div>
-
             <div class="glass-card rounded-2xl p-5">
-              <h4 class="font-bold text-sm text-accent-2 font-mono mb-3">ANALYTICS &amp; MACHINE LEARNING</h4>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Exploratory Data Analysis (EDA)</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Statistical Analysis</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">A/B Testing</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent" style="background: var(--bg-secondary);">Regression &amp; Classification</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent" style="background: var(--bg-secondary);">Feature Engineering</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Data Cleaning &amp; Wrangling</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Model Evaluation</span>
-              </div>
+              <h3 class="font-mono text-xs uppercase tracking-wider text-accent-2 mb-2">Business Intelligence &amp; Visualization</h3>
+              <p class="text-sm text-theme-secondary">Power BI (DAX, Power Query, Interactive Dashboards), Excel (Pivot Tables, VLOOKUP/XLOOKUP), Chart.js</p>
             </div>
-
             <div class="glass-card rounded-2xl p-5">
-              <h4 class="font-bold text-sm text-amber-400 font-mono mb-3">BI, REPORTING &amp; TOOLS</h4>
-              <div class="flex flex-wrap gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">Power BI (DAX &amp; Power Query)</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-primary" style="background: var(--bg-secondary);">KPI Dashboards</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent-2" style="background: var(--bg-secondary);">Excel (Pivot / XLOOKUP)</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-accent" style="background: var(--bg-secondary);">ETL Data Pipelines</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Jupyter Notebook</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Git &amp; GitHub</span>
-                <span class="px-2.5 py-1 rounded-lg border border-theme text-theme-secondary" style="background: var(--bg-secondary);">Flutter &amp; Firebase</span>
-              </div>
+              <h3 class="font-mono text-xs uppercase tracking-wider text-purple-400 mb-2">Machine Learning &amp; App Engineering</h3>
+              <p class="text-sm text-theme-secondary">Supervised/Unsupervised ML, Feature Engineering, Exploratory Data Analysis (EDA), Flutter, Git &amp; GitHub</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. DIRECT MESSAGE DELIVERY TO AJAY -->
+    <!-- 7. CONTACT / HIRE SECTION -->
     <section id="contact" class="py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-10">
-          <span class="font-mono text-xs uppercase tracking-widest text-accent">Direct Routing</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-1.5">Contact &amp; Hire Ajay Directly</h2>
-          <p class="text-theme-muted mt-2">Messages are logged in the Owner Inbox and can be dispatched instantly to Ajay's real Email or WhatsApp.</p>
-        </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="font-mono text-xs uppercase tracking-widest text-accent-2">Let's Build Data-Driven Impact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-theme-primary mt-2 mb-4">Ready for Data Analyst &amp; Junior Data Scientist Roles</h2>
+        <p class="text-theme-secondary max-w-2xl mx-auto mb-8">
+          Based in Hyderabad, India (Open to Hyderabad, Bengaluru, Pune &amp; Remote opportunities). Reach out directly for interviews, technical assessments, or collaboration.
+        </p>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-5 space-y-4">
-            <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-xs font-mono text-theme-muted">Email</div>
-                <div class="text-sm font-bold text-theme-primary truncate">ajaykumarsidagam@gmail.com</div>
-              </div>
-              <button onclick="copyToClipboard('ajaykumarsidagam@gmail.com', 'Email copied!')" class="p-2.5 rounded-xl border border-theme text-accent cursor-pointer" style="background: var(--bg-secondary);"><i data-lucide="copy" class="w-4 h-4"></i></button>
-            </div>
-            <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-mono text-theme-muted">Phone / WhatsApp</div>
-                <div class="text-sm font-bold text-theme-primary">+91-9492156628</div>
-              </div>
-              <button onclick="copyToClipboard('+91-9492156628', 'Phone copied!')" class="p-2.5 rounded-xl border border-theme text-accent-2 cursor-pointer" style="background: var(--bg-secondary);"><i data-lucide="copy" class="w-4 h-4"></i></button>
-            </div>
-            <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-mono text-theme-muted">Profiles</div>
-                <div class="flex gap-3 mt-1.5 text-xs font-mono">
-                  <a href="https://linkedin.com/in/ajay-kumar-sidam-31b5a0356" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">LinkedIn ↗</a>
-                  <a href="https://github.com/ajaykumar-sidam" target="_blank" rel="noopener noreferrer" class="text-accent-2 hover:underline">GitHub ↗</a>
-                </div>
-              </div>
-              <span class="text-xs font-mono text-theme-muted">Hyderabad, IN</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <form onsubmit="handleDirectMessage(event)" class="glass-card rounded-2xl p-6 sm:p-7 space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="msg-name" class="block text-xs font-mono text-theme-muted mb-1">Your Name</label>
-                  <input id="msg-name" type="text" required placeholder="Recruiter / Hiring Manager" class="w-full px-4 py-3 rounded-xl border border-theme text-sm text-theme-primary focus:outline-none" style="background: var(--bg-primary);" />
-                </div>
-                <div>
-                  <label for="msg-email" class="block text-xs font-mono text-theme-muted mb-1">Email / Company</label>
-                  <input id="msg-email" type="text" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-xl border border-theme text-sm text-theme-primary focus:outline-none" style="background: var(--bg-primary);" />
-                </div>
-              </div>
-              <div>
-                <label for="msg-type" class="block text-xs font-mono text-theme-muted mb-1">Inquiry Type</label>
-                <select id="msg-type" class="w-full px-4 py-3 rounded-xl border border-theme text-sm text-theme-primary focus:outline-none" style="background: var(--bg-primary);">
-                  <option>Data Analyst / Junior Data Scientist Role</option>
-                  <option>Interview Invitation</option>
-                  <option>Project Collaboration</option>
-                  <option>General Inquiry</option>
-                </select>
-              </div>
-              <div>
-                <label for="msg-body" class="block text-xs font-mono text-theme-muted mb-1">Message</label>
-                <textarea id="msg-body" rows="3" required placeholder="Hi Ajay, we would like to discuss an opportunity..." class="w-full px-4 py-3 rounded-xl border border-theme text-sm text-theme-primary resize-none focus:outline-none" style="background: var(--bg-primary);"></textarea>
-              </div>
-              <div class="flex flex-wrap items-center gap-3">
-                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-accent-gradient text-slate-950 cursor-pointer">
-                  <i data-lucide="send" class="w-4 h-4"></i> Send &amp; Save to Inbox
-                </button>
-              </div>
-
-              <!-- Instant Direct Dispatch Bar (Shown after submit) -->
-              <div id="direct-dispatch-bar" class="hidden pt-4 border-t border-theme flex flex-wrap items-center gap-3">
-                <span class="text-xs font-mono text-accent-2">✓ Saved to Owner Inbox! Dispatch directly now:</span>
-                <a id="dispatch-mailto" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
-                  <i data-lucide="mail" class="w-3.5 h-3.5"></i> Send via Email
-                </a>
-                <a id="dispatch-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Send via WhatsApp
-                </a>
-              </div>
-            </form>
-          </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="https://github.com/ajaykumar-sidam" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm bg-accent-gradient text-slate-950 shadow-lg hover:opacity-95">
+            <i data-lucide="github" class="w-4 h-4"></i> GitHub Profile
+          </a>
+          <button onclick="openResumePreviewModal()"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-theme-primary border border-theme hover:border-sky-400 cursor-pointer" style="background: var(--bg-secondary);">
+            <i data-lucide="file-text" class="w-4 h-4 text-accent"></i> Open Printable Resume
+          </button>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-theme py-7" style="background: var(--bg-secondary);">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-theme-muted font-mono">
-      <span>© 2026 Ajay Kumar Sidam • AI &amp; Data Science Command Center</span>
-      <span>Shortcuts: <kbd class="px-1.5 py-0.5 rounded border border-theme">Ctrl+K</kbd> Command Palette • <button onclick="openTerminalModal()" class="text-accent underline cursor-pointer">&gt;_ CLI</button></span>
-    </div>
-  </footer>
-
-  <!-- ==========================================
-       OWNER STUDIO & SETTINGS DRAWER (3 TABS)
-       ========================================== -->
-  <div id="studio-backdrop" onclick="closeOwnerStudio()" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm"></div>
-  <aside id="owner-studio" class="fixed top-0 right-0 z-[55] h-full w-full max-w-md border-l border-theme p-6 overflow-y-auto translate-x-full transition-transform duration-300 shadow-2xl" style="background: var(--bg-primary);">
-    <div class="flex items-center justify-between pb-4 mb-5 border-b border-theme">
-      <div class="flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-5 h-5 text-accent"></i><h3 class="font-bold text-lg text-theme-primary">Owner Studio</h3></div>
-      <button onclick="closeOwnerStudio()" class="p-2 rounded-lg border border-theme text-theme-secondary hover:text-accent cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
-    </div>
-
-    <!-- Studio Tabs -->
-    <div class="grid grid-cols-3 gap-1.5 mb-6 text-xs font-mono">
-      <button onclick="switchStudioTab('visuals')" id="stab-visuals" class="py-2 rounded-xl font-bold bg-accent-gradient text-slate-950 cursor-pointer">Visuals</button>
-      <button onclick="switchStudioTab('assets')" id="stab-assets" class="py-2 rounded-xl border border-theme text-theme-secondary cursor-pointer" style="background: var(--bg-secondary);">Resume &amp; Photo</button>
-      <button onclick="switchStudioTab('inbox')" id="stab-inbox" class="py-2 rounded-xl border border-theme text-theme-secondary cursor-pointer" style="background: var(--bg-secondary);">Inbox (<span id="inbox-count">0</span>)</button>
-    </div>
-
-    <!-- TAB 1: VISUALS & THEME -->
-    <div id="spanel-visuals" class="space-y-5">
-      <div>
-        <label class="block text-xs font-mono text-theme-muted mb-2">THEME MODE</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="setThemeMode('dark')" class="py-2.5 rounded-xl text-xs font-semibold border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Midnight Dark</button>
-          <button onclick="setThemeMode('light')" class="py-2.5 rounded-xl text-xs font-semibold border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Executive Light</button>
-        </div>
+  <!-- THEME & STUDIO MODAL -->
+  <div id="owner-studio-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-theme">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg text-theme-primary">Theme &amp; Visual Studio</h3>
+        <button onclick="toggleOwnerStudio()" class="p-1.5 rounded-lg text-theme-muted hover:text-theme-primary cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <div>
-        <label class="block text-xs font-mono text-theme-muted mb-2">ACCENT PALETTE</label>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <button onclick="setAccentTheme('cyan')" class="p-2.5 rounded-xl border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Cyber Cyan</button>
-          <button onclick="setAccentTheme('violet')" class="p-2.5 rounded-xl border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Royal Violet</button>
-          <button onclick="setAccentTheme('emerald')" class="p-2.5 rounded-xl border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Emerald Matrix</button>
-          <button onclick="setAccentTheme('amber')" class="p-2.5 rounded-xl border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-secondary);">Solar Amber</button>
-        </div>
-      </div>
-      <div>
-        <div class="flex justify-between text-xs font-mono text-theme-muted mb-1.5"><span>GLOW INTENSITY</span><span id="glow-val" class="text-accent">75%</span></div>
-        <input type="range" min="0" max="100" value="75" oninput="setGlowIntensity(this.value)" class="w-full accent-sky-400 cursor-pointer" />
-      </div>
-      <label class="flex items-center justify-between text-sm text-theme-primary cursor-pointer">
-        <span>Neural Constellation Canvas</span>
-        <input type="checkbox" checked onchange="toggleConstellation(this.checked)" class="w-4 h-4 accent-sky-400 cursor-pointer" />
-      </label>
-    </div>
-
-    <!-- TAB 2: OWNER ASSETS (REAL PDF RESUME + PHOTO LIGHTING) -->
-    <div id="spanel-assets" class="hidden space-y-6">
-      <div class="p-4 rounded-xl border border-theme space-y-3" style="background: var(--bg-secondary);">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-mono font-bold text-accent">REAL PDF RESUME (IndexedDB)</span>
-          <span id="resume-status-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Not Uploaded</span>
-        </div>
-        <p id="resume-meta" class="text-xs text-theme-muted">Upload your real PDF resume so visitors can preview &amp; download it directly.</p>
-        <div class="flex flex-wrap gap-2">
-          <label for="studio-resume-upload" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-accent-gradient text-slate-950 cursor-pointer">Upload PDF Resume</label>
-          <input id="studio-resume-upload" type="file" accept="application/pdf" class="hidden" onchange="handleResumeUpload(event)" />
-          <button onclick="openResumePreviewModal()" class="px-3 py-2 rounded-xl text-xs border border-theme text-theme-primary cursor-pointer">Preview</button>
-          <button onclick="removeRealResume()" class="px-3 py-2 rounded-xl text-xs border border-theme text-rose-400 cursor-pointer">Remove</button>
-        </div>
-      </div>
-
-      <div class="p-4 rounded-xl border border-theme space-y-3" style="background: var(--bg-secondary);">
-        <span class="text-xs font-mono font-bold text-accent-2">PORTRAIT PHOTO &amp; PAINTERLY LIGHTING</span>
+      <div class="space-y-4 text-sm">
         <div>
-          <label for="studio-photo-upload" class="inline-block px-3.5 py-2 rounded-xl text-xs font-bold border border-theme text-theme-primary cursor-pointer" style="background: var(--bg-primary);">Replace Portrait Photo</label>
-          <input id="studio-photo-upload" type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)" />
-        </div>
-        <div class="space-y-2 text-xs font-mono text-theme-muted">
-          <div>Brightness <input type="range" min="80" max="130" value="103" oninput="updatePhotoFilter('brightness', this.value/100)" class="w-full accent-sky-400" /></div>
-          <div>Contrast <input type="range" min="80" max="135" value="106" oninput="updatePhotoFilter('contrast', this.value/100)" class="w-full accent-sky-400" /></div>
-          <div>Warmth / Saturation <input type="range" min="80" max="145" value="112" oninput="updatePhotoFilter('warmth', this.value/100)" class="w-full accent-sky-400" /></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: DIRECT DELIVERY & OWNER INBOX -->
-    <div id="spanel-inbox" class="hidden space-y-5">
-      <div class="p-4 rounded-xl border border-theme space-y-2" style="background: var(--bg-secondary);">
-        <label class="block text-xs font-mono font-bold text-accent">SILENT EMAIL ENDPOINT (Optional)</label>
-        <p class="text-[11px] text-theme-muted">Paste a free Formspree or Web3Forms endpoint URL to silently forward messages to ajaykumarsidagam@gmail.com.</p>
-        <input id="webhook-url-input" type="url" placeholder="https://formspree.io/f/your-id" class="w-full px-3 py-2 rounded-lg border border-theme text-xs text-theme-primary" style="background: var(--bg-primary);" />
-        <button onclick="saveWebhookUrl()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-accent-gradient text-slate-950 cursor-pointer">Save Endpoint</button>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-mono font-bold text-theme-primary">VISITOR INBOX</span>
+          <div class="font-mono text-xs text-theme-muted mb-2">Surface Mode</div>
           <div class="flex gap-2">
-            <button onclick="exportInboxJSON()" class="text-[11px] font-mono text-accent hover:underline cursor-pointer">Export JSON</button>
-            <button onclick="clearInbox()" class="text-[11px] font-mono text-rose-400 hover:underline cursor-pointer">Clear</button>
+            <button onclick="setThemeMode('dark')" class="flex-1 py-2 rounded-xl border border-theme font-mono text-xs cursor-pointer" style="background: var(--bg-secondary);">Dark Mode</button>
+            <button onclick="setThemeMode('light')" class="flex-1 py-2 rounded-xl border border-theme font-mono text-xs cursor-pointer" style="background: var(--bg-secondary);">Light Mode</button>
           </div>
         </div>
-        <div id="inbox-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
-      </div>
-    </div>
-  </aside>
-
-  <!-- ==========================================
-       LIVE PDF RESUME VIEWER MODAL
-       ========================================== -->
-  <div id="resume-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl max-w-4xl w-full h-[88vh] flex flex-col overflow-hidden" style="background: var(--bg-primary);">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-theme">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="file-text" class="w-5 h-5 text-accent"></i>
-          <h3 class="font-bold text-sm sm:text-base text-theme-primary">Ajay Kumar Sidam — Real Resume</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="downloadRealResume()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-accent-gradient text-slate-950 cursor-pointer">Download PDF</button>
-          <button onclick="closeResumePreviewModal()" class="p-2 rounded-lg border border-theme text-theme-secondary hover:text-accent cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div>
+          <div class="font-mono text-xs text-theme-muted mb-2">Accent Palette</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="setAccent('cyan')" class="py-2 rounded-xl border border-theme font-mono text-xs text-sky-400 cursor-pointer">Cyan</button>
+            <button onclick="setAccent('violet')" class="py-2 rounded-xl border border-theme font-mono text-xs text-purple-400 cursor-pointer">Violet</button>
+            <button onclick="setAccent('emerald')" class="py-2 rounded-xl border border-theme font-mono text-xs text-emerald-400 cursor-pointer">Emerald</button>
+            <button onclick="setAccent('amber')" class="py-2 rounded-xl border border-theme font-mono text-xs text-amber-400 cursor-pointer">Amber</button>
+          </div>
         </div>
       </div>
-      <div id="resume-viewer-body" class="flex-1 overflow-y-auto p-4"></div>
     </div>
   </div>
 
-  <!-- ==========================================
-       INTERACTIVE CLI TERMINAL MODAL (>_ )
-       ========================================== -->
-  <div id="terminal-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#050810] border border-slate-700 shadow-2xl overflow-hidden flex flex-col h-[70vh]">
-      <div class="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-slate-800">
-        <div class="flex items-center gap-2 font-mono text-xs text-slate-300">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span class="ml-2">ajay@command-center:~</span>
+  <!-- RESUME PREVIEW MODAL -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-4 mb-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">AJAY KUMAR SIDAM</h2>
+          <p class="text-xs font-mono text-sky-700 mt-1">Data Analyst &amp; Junior Data Scientist • Hyderabad, IN • B.Tech CSE (JNTUK, 2026)</p>
         </div>
-        <button onclick="closeTerminalModal()" class="text-slate-400 hover:text-white cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold cursor-pointer">Print / Save PDF</button>
+          <button onclick="closeResumePreviewModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">Close</button>
+        </div>
       </div>
-      <div id="terminal-output" class="flex-1 p-4 font-mono text-xs sm:text-sm text-emerald-400 overflow-y-auto space-y-2">
-        <div>Welcome to Ajay Kumar Sidam's Interactive CLI v2.6. Type <span class="text-sky-400">help</span> to see commands.</div>
+      <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-xs border-b border-slate-200 pb-1 mb-2">Experience</h3>
+          <p><strong>Python &amp; Data Science Intern — Q Spider:</strong> Automated data preparation workflows using Python (Pandas, NumPy), cutting manual prep time by 60%.</p>
+          <p class="mt-1.5"><strong>Mobile Application Development Intern — Black Bucks &amp; Sandspace Technology:</strong> Built Flutter applications, optimized relational database queries, and analyzed live application logs.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-xs border-b border-slate-200 pb-1 mb-2">Key Projects</h3>
+          <p><strong>AI-Powered BI &amp; SQL Analytics Tool:</strong> Natural-language SQL query generator and automated analytics dashboard achieving 100% SQL execution accuracy.</p>
+          <p class="mt-1.5"><strong>Location-Based Food Donation App:</strong> Cross-platform Flutter &amp; GPS mobile app connecting surplus food donors with nearby shelters.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-xs border-b border-slate-200 pb-1 mb-2">Technical Skills &amp; Certifications</h3>
+          <p><strong>Skills:</strong> Python, SQL, Power BI, Pandas, NumPy, Machine Learning, Flutter, Dart, Git.</p>
+          <p class="mt-1"><strong>Certifications:</strong> IBM Data Science, NASSCOM FutureSkills Data Analytics, NPTEL Python for Data Science, NPTEL DBMS.</p>
+        </div>
       </div>
-      <form onsubmit="handleTerminalCommand(event)" class="flex items-center gap-2 px-4 py-3 bg-slate-900/90 border-t border-slate-800 font-mono text-xs sm:text-sm">
-        <span class="text-sky-400">ajay@cli:~$</span>
-        <input id="terminal-input" type="text" autocomplete="off" placeholder="help, whoami, internships, projects, skills, certs, resume, voice, contact, clear"
-               class="flex-1 bg-transparent text-white focus:outline-none" />
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE & CLI MODALS -->
+  <div id="cli-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-slate-950 border border-slate-700 rounded-2xl max-w-xl w-full p-5 font-mono text-xs text-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
+        <span class="text-sky-400">ajay@command-center:~$</span>
+        <button onclick="closeTerminalModal()" class="text-slate-400 hover:text-white cursor-pointer">[ESC / Close]</button>
+      </div>
+      <div id="cli-output" class="h-44 overflow-y-auto space-y-1.5 mb-3 text-slate-300">
+        <div>Type <span class="text-emerald-400">help</span>, <span class="text-emerald-400">skills</span>, <span class="text-emerald-400">projects</span>, or <span class="text-emerald-400">hire</span>.</div>
+      </div>
+      <form onsubmit="handleCLICommand(event)" class="flex gap-2">
+        <span class="text-emerald-400">&gt;</span>
+        <input id="cli-input" type="text" class="flex-1 bg-transparent focus:outline-none text-white" placeholder="Enter command..." />
       </form>
     </div>
   </div>
 
-  <!-- ==========================================
-       COMMAND PALETTE (Ctrl+K)
-       ========================================== -->
-  <div id="cmd-palette" class="hidden fixed inset-0 z-[65] flex items-start justify-center pt-20 p-4 bg-slate-950/75 backdrop-blur-sm">
-    <div class="glass-card rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-theme" style="background: var(--bg-primary);">
-      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-theme">
-        <i data-lucide="search" class="w-4 h-4 text-accent"></i>
-        <input id="cmd-input" type="text" placeholder="Type a command or jump to section..." oninput="renderCommands(this.value)" class="w-full bg-transparent text-sm text-theme-primary focus:outline-none" />
-        <button onclick="closeCommandPalette()" class="text-xs font-mono text-theme-muted cursor-pointer">ESC</button>
-      </div>
-      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       MAIN APPLICATION SCRIPT
-       ========================================== -->
   <script>
     lucide.createIcons();
 
-    // ==========================================
-    // 1. TOASTS & CLIPBOARD
-    // ==========================================
-    function showToast(msg) {
-      const c = document.getElementById('toast-container');
-      const t = document.createElement('div');
-      t.className = 'pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border border-theme text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0';
-      t.style.background = 'var(--surface-solid)';
-      t.style.color = 'var(--text-primary)';
-      t.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-accent-2 shrink-0"></i><span>${msg}</span>`;
-      c.appendChild(t);
-      lucide.createIcons({ nodes: [t] });
-      requestAnimationFrame(() => t.classList.remove('translate-y-2', 'opacity-0'));
-      setTimeout(() => { t.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => t.remove(), 300); }, 3200);
-    }
-
-    function copyToClipboard(text, msg) {
-      const el = document.createElement('textarea');
-      el.value = text; el.style.position = 'fixed'; el.style.opacity = '0';
-      document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
-      showToast(msg || 'Copied!');
-    }
-
-    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
-    function scrollToAI() { document.getElementById('ai-concierge').scrollIntoView({ behavior: 'smooth' }); }
-
-    // ==========================================
-    // 2. INDEXEDDB STORAGE (REAL PDF RESUME & PHOTO)
-    // ==========================================
-    const DB_NAME = 'AjayPortfolioDB';
-    const STORE_NAME = 'assets';
-    let cachedResumeBlob = null;
-    let cachedResumeMeta = null;
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function dbSet(key, val) {
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(val, key);
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-    }
-
-    async function dbGet(key) {
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const r = tx.objectStore(STORE_NAME).get(key);
-        r.onsuccess = () => res(r.result);
-        r.onerror = () => rej(r.error);
-      });
-    }
-
-    async function dbDelete(key) {
-      const db = await openDB();
-      return new Promise((res, rej) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(key);
-        tx.oncomplete = () => res();
-        tx.onerror = () => rej(tx.error);
-      });
-    }
-
-    // Portrait Upload & 3D Tilt
-    function applyPortraitUrl(url) {
-      const img = document.getElementById('user-portrait-img');
-      img.src = url;
-      img.classList.remove('hidden');
-      document.getElementById('default-avatar').classList.add('hidden');
-    }
-
-    async function handlePortraitUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        applyPortraitUrl(ev.target.result);
-        try { await dbSet('portrait', ev.target.result); } catch (err) {}
-        showToast('Portrait saved permanently with painterly lighting!');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function updatePhotoFilter(prop, val) {
-      document.documentElement.style.setProperty(`--photo-${prop}`, val);
+    // 1. Portrait Frame & 3D Tilt
+    function setPortraitFrame(style) {
+      const card = document.getElementById('portrait-card');
+      card.className = 'portrait-card frame-' + style;
     }
 
     const portraitCard = document.getElementById('portrait-card');
-    portraitCard.addEventListener('mousemove', (e) => {
-      const r = portraitCard.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      portraitCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-    });
-    portraitCard.addEventListener('mouseleave', () => { portraitCard.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
-
-    // Real PDF Resume Upload, Preview & Download
-    async function handleResumeUpload(e) {
-      const file = e.target.files[0];
-      if (!file || file.type !== 'application/pdf') {
-        showToast('Please select a valid PDF file.');
-        return;
-      }
-      const meta = { name: file.name, size: (file.size / 1024).toFixed(1) + ' KB', date: new Date().toLocaleDateString() };
-      await dbSet('resumeBlob', file);
-      await dbSet('resumeMeta', meta);
-      cachedResumeBlob = file;
-      cachedResumeMeta = meta;
-      updateResumeUI();
-      showToast('Real PDF Resume uploaded & ready for download!');
+    if (portraitCard) {
+      portraitCard.addEventListener('mousemove', (e) => {
+        const rect = portraitCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        portraitCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      });
+      portraitCard.addEventListener('mouseleave', () => {
+        portraitCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
     }
 
-    function updateResumeUI() {
-      const badge = document.getElementById('resume-status-badge');
-      const metaEl = document.getElementById('resume-meta');
-      if (cachedResumeBlob && cachedResumeMeta) {
-        badge.textContent = 'Uploaded ✓';
-        badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
-        metaEl.textContent = `${cachedResumeMeta.name} (${cachedResumeMeta.size}) • Uploaded ${cachedResumeMeta.date}`;
-      } else {
-        badge.textContent = 'Not Uploaded';
-        badge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300';
-        metaEl.textContent = 'Upload your real PDF resume so visitors can preview & download it directly.';
-      }
-    }
-
-    async function removeRealResume() {
-      await dbDelete('resumeBlob');
-      await dbDelete('resumeMeta');
-      cachedResumeBlob = null;
-      cachedResumeMeta = null;
-      updateResumeUI();
-      showToast('Uploaded PDF resume removed.');
-    }
-
-    function downloadRealResume() {
-      if (cachedResumeBlob) {
-        const url = URL.createObjectURL(cachedResumeBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = cachedResumeMeta?.name || 'Ajay_Kumar_Sidam_Resume.pdf';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 3000);
-        showToast('Downloading real PDF resume...');
-      } else {
-        openResumePreviewModal();
-        showToast('No PDF uploaded yet — showing structured resume view.');
-      }
-    }
-
-    function openResumePreviewModal() {
-      const body = document.getElementById('resume-viewer-body');
-      if (cachedResumeBlob) {
-        const url = URL.createObjectURL(cachedResumeBlob);
-        body.innerHTML = `<iframe src="${url}" class="w-full h-full rounded-xl border border-theme bg-white"></iframe>`;
-      } else {
-        body.innerHTML = `
-          <div class="max-w-2xl mx-auto p-6 rounded-xl border border-theme space-y-4 text-sm text-theme-secondary" style="background: var(--bg-secondary);">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-theme">
-              <div>
-                <h4 class="text-xl font-bold text-theme-primary">AJAY KUMAR SIDAM</h4>
-                <p class="text-xs font-mono text-accent">Data Analyst &amp; Junior Data Scientist • Hyderabad, IN</p>
-              </div>
-              <button onclick="closeResumePreviewModal(); toggleOwnerStudio('assets');" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-accent-gradient text-slate-950 cursor-pointer">Upload Real PDF in Owner Studio</button>
-            </div>
-            <p><strong>Contact:</strong> +91-9492156628 | ajaykumarsidagam@gmail.com | linkedin.com/in/ajay-kumar-sidam-31b5a0356 | github.com/ajaykumar-sidam</p>
-            <p><strong>Education:</strong> B.Tech in Computer Science &amp; Engineering — Lingaya's Institute of Management and Technology (JNTUK), 2026 | CGPA: 7.0/10</p>
-            <p><strong>Experience:</strong><br>• Python &amp; Data Science Intern — Q Spider (Jun 2026 – Present): Cut manual data prep time by 60% using Python (Pandas, NumPy); SQL CTEs/Joins, Scikit-learn, Power BI.<br>• Software Engineer (Mobile App Development) — Black Bucks &amp; Sandspace Technology (May 2025 – Mar 2026): Agile sprints, Git/GitHub, API integration, DB query optimization.</p>
-            <p><strong>Projects:</strong><br>• AI-Powered Business Intelligence &amp; SQL Analytics Tool (100% SQL execution accuracy).<br>• Location-Based Food Donation Mobile Application (Flutter, Firebase, Google Maps API).</p>
-            <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-mono border border-theme text-theme-primary cursor-pointer">Print / Save as PDF</button>
-          </div>`;
-      }
-      document.getElementById('resume-modal').classList.remove('hidden');
-    }
-    function closeResumePreviewModal() { document.getElementById('resume-modal').classList.add('hidden'); }
-
-    // ==========================================
-    // 3. ASK AJAY AI — GEMINI API + VOICE SYNTHESIS
-    // ==========================================
-    let aiDepthMode = 'crisp'; // 'crisp' (default) | 'deep'
+    // 2. Ask Ajay AI Knowledge Base & Voice Engine
+    let aiDepthMode = 'crisp';
+    let lastAIResponse = document.getElementById('ai-response-text').textContent.trim();
 
     function setAIDepthMode(mode) {
       aiDepthMode = mode;
@@ -1308,121 +848,77 @@
       if (mode === 'crisp') {
         crispBtn.className = 'px-2.5 py-1 rounded-lg font-bold bg-accent-gradient text-slate-950 transition-all cursor-pointer';
         deepBtn.className = 'px-2.5 py-1 rounded-lg text-theme-secondary hover:text-accent transition-all cursor-pointer';
-        showToast('AI Mode: Crisp (1–2 sentences, zero fluff)');
       } else {
         deepBtn.className = 'px-2.5 py-1 rounded-lg font-bold bg-accent-gradient text-slate-950 transition-all cursor-pointer';
         crispBtn.className = 'px-2.5 py-1 rounded-lg text-theme-secondary hover:text-accent transition-all cursor-pointer';
-        showToast('AI Mode: Deep Dive (detailed technical answers)');
       }
     }
 
-    function isDeepRequest(question) {
-      if (aiDepthMode === 'deep') return true;
-      const lower = question.toLowerCase();
-      const deepTriggers = ['explain in detail', 'deep dive', 'elaborate', 'how did you build', 'architecture', 'full story', 'in detail', 'detailed'];
-      return deepTriggers.some(trigger => lower.includes(trigger));
+    function getAIAnswer(query) {
+      const q = query.toLowerCase();
+      const deep = aiDepthMode === 'deep';
+      if (q.includes('introduce') || q.includes('who is')) {
+        return deep
+          ? "Ajay Kumar Sidam is a 2026 B.Tech Computer Science graduate from JNTUK based in Hyderabad, specializing in Data Analytics, Python, SQL, Power BI, and Machine Learning. Through internships at Q Spider, Black Bucks, and Sandspace Technology, he has delivered a 60% reduction in manual ETL prep time and built an AI-powered SQL BI tool with 100% query accuracy."
+          : "Ajay Kumar Sidam is a 2026 B.Tech CSE graduate from Hyderabad specializing in Python, SQL, Power BI, and Machine Learning, with proven internship impact cutting data prep time by 60%.";
+      }
+      if (q.includes('internship') || q.includes('q spider') || q.includes('mobile')) {
+        return deep
+          ? "Ajay completed two industry internships: First, as a Python and Data Science Intern at Q Spider, where he automated data cleaning and ETL pipelines using Pandas and NumPy, cutting manual data preparation time by 60%. Second, as a Mobile Application Development Intern at Black Bucks and Sandspace Technology, where he built Flutter apps, optimized relational database queries, and analyzed live application logs."
+          : "At Q Spider, Ajay automated Python ETL pipelines with Pandas and NumPy, cutting manual prep time by 60%. At Black Bucks and Sandspace Technology, he built Flutter apps and optimized relational SQL queries.";
+      }
+      if (q.includes('bi') || q.includes('sql tool') || q.includes('architecture')) {
+        return deep
+          ? "Ajay's AI-Powered BI and SQL Analytics Tool converts natural-language business questions into validated SQL queries, executes them against structured schemas with 100% SQL execution accuracy, and generates interactive KPI charts for instant decision-making."
+          : "The AI-Powered BI and SQL Analytics Tool translates natural-language questions into validated SQL queries and interactive visuals with 100% execution accuracy.";
+      }
+      if (q.includes('food') || q.includes('flutter') || q.includes('gps')) {
+        return deep
+          ? "The Location-Based Food Donation App is a cross-platform Flutter and Dart application integrated with live GPS tracking. It matches restaurants and event hosts who have surplus food with the nearest verified NGOs and shelters in real time to minimize food waste."
+          : "Built with Flutter, Dart, and live GPS APIs, the Food Donation App connects surplus food donors with nearby NGOs in real time to prevent food waste.";
+      }
+      if (q.includes('skill') || q.includes('stack') || q.includes('power bi')) {
+        return "Ajay's core stack includes Python (Pandas, NumPy, Scikit-Learn), SQL (PostgreSQL, MySQL, Joins, CTEs, Window Functions), Power BI (DAX and Power Query), Machine Learning, and Flutter/Dart, backed by certifications from IBM, NASSCOM, and NPTEL.";
+      }
+      if (q.includes('hire')) {
+        return "Ajay combines strong analytical foundations in Python, SQL, and Power BI with real production software discipline—proven by cutting ETL prep time by 60% and achieving 100% SQL accuracy in his AI BI tool.";
+      }
+      return "Ajay Kumar Sidam is a 2026 B.Tech CSE graduate skilled in Python, SQL, Power BI, and Machine Learning, with hands-on internship experience at Q Spider and Black Bucks & Sandspace Technology.";
     }
 
-    const AJAY_VERIFIED_FACTS = `Verified facts about Ajay Kumar Sidam:
-- Location & Contact: Hyderabad, Telangana, India | +91-9492156628 | ajaykumarsidagam@gmail.com | linkedin.com/in/ajay-kumar-sidam-31b5a0356 | github.com/ajaykumar-sidam.
-- Role: Data Analyst & Junior Data Scientist (Python, SQL, Power BI, Machine Learning).
-- Education: 2026 B.Tech CSE, Lingaya's Institute of Management and Technology (JNTUK), CGPA 7.0/10.
-- Real Internships: (1) Python & Data Science Intern at Q Spider (Jun 2026–Present): automated data cleaning/transformation in Python (Pandas, NumPy) & Jupyter Notebook, cutting manual data prep time by 60%; SQL (Joins, CTEs, Aggregates), EDA, Scikit-learn models, Power BI KPI dashboards. (2) Software Engineer (Mobile Application Development) at Black Bucks & Sandspace Technology (May 2025–Mar 2026): Agile mobile app modules, Git/GitHub, API integration, relational DB query & log analysis.
-- Real Projects (2 ONLY): (1) AI-Powered Business Intelligence & SQL Analytics Tool (Python, SQL, Power BI, Mar 2026–Present): translates natural-language business questions into validated SQL with 100% execution accuracy for self-service KPI reporting. (2) Location-Based Food Donation Mobile Application (Flutter, Firebase, Google Maps API, Aug 2025–Feb 2026): real-time donor-receiver matching via GPS routing, live map tracking, and Firebase push notifications.
-- Certifications: IBM Data Science Professional, NASSCOM Exploratory Data Analysis, NPTEL Cloud Computing, NPTEL Internet of Things (IoT).`;
-
-    function buildSystemPrompt(isDeep) {
-      if (isDeep) {
-        return `You are Ajay Kumar Sidam's AI Concierge. The user requested a DEEP DIVE. Give a clear, structured, technical answer (4–5 crisp sentences) covering exact tools, workflow, and measurable impact. No greetings or filler. Use ONLY these verified facts:\n${AJAY_VERIFIED_FACTS}`;
-      }
-      return `You are Ajay Kumar Sidam's AI Concierge. STRICT RULE: Answer ONLY what is specifically asked in 1–2 short, crisp, direct sentences. ZERO greetings, ZERO filler, ZERO unsolicited background. Use ONLY these verified facts:\n${AJAY_VERIFIED_FACTS}`;
-    }
-
-    const LOCAL_AI_FALLBACKS = [
-      {
-        keys: ['introduce', 'who', 'about'],
-        crisp: "Ajay Kumar Sidam is a 2026 B.Tech CSE graduate (JNTUK, 7.0 CGPA) from Hyderabad specializing in Data Analytics and Junior Data Science using Python, SQL, Power BI, and Machine Learning.",
-        deep: "Ajay Kumar Sidam is a 2026 B.Tech Computer Science graduate from Lingaya's Institute of Management and Technology (JNTUK, 7.0 CGPA) based in Hyderabad. He combines real B.Tech Mobile Application Development experience at Black Bucks & Sandspace Technology with hands-on Python, Oracle SQL, Power BI, and Scikit-learn work as a Data Science Intern at Q Spider. He holds 4 industry certifications from IBM, NASSCOM, and NPTEL."
-      },
-      {
-        keys: ['internship', 'mobile', 'experience', 'spider', 'black bucks'],
-        crisp: "Ajay interned in Mobile App Development at Black Bucks & Sandspace Technology (May 2025–Mar 2026) and is currently a Python & Data Science Intern at Q Spider (Jun 2026–Present), cutting manual data prep time by 60%.",
-        deep: "During his B.Tech, Ajay worked as a Software Engineer (Mobile App Development) at Black Bucks & Sandspace Technology (May 2025–Mar 2026), building Agile mobile modules with Git/GitHub and optimizing relational database queries and logs. Since June 2026, he has been a Python & Data Science Intern at Q Spider, automating Pandas/NumPy data pipelines (60% faster prep), writing SQL CTEs/Joins, and building Scikit-learn models and Power BI KPI dashboards."
-      },
-      {
-        keys: ['bi', 'sql', 'tool', 'architecture'],
-        crisp: "Built with Python, SQL, and Power BI, it converts natural-language business questions into validated SQL queries with 100% execution accuracy for self-service KPI reporting.",
-        deep: "Ajay's AI-Powered BI & SQL Analytics Tool (Mar 2026–Present) uses Python, SQL, and Power BI to translate plain-English business questions into schema-validated SQL queries (CTEs, Joins, Window Functions). By validating syntax and schema constraints before execution, it achieves 100% SQL execution accuracy and lets non-technical teams generate live KPI reports without writing code."
-      },
-      {
-        keys: ['food', 'donation', 'flutter', 'gps', 'maps'],
-        crisp: "Built with Flutter, Firebase, and Google Maps API, it matches food donors with nearby receivers in real time using live GPS routing and instant push notifications.",
-        deep: "The Location-Based Food Donation Mobile Application (Aug 2025–Feb 2026) was built using Flutter, Firebase, and the Google Maps API. Donors post surplus food, nearby receivers are matched via GPS proximity, and Firebase Cloud Messaging sends live status notifications while Google Maps handles real-time routing from posting to pickup completion."
-      },
-      {
-        keys: ['skill', 'python', 'power bi', 'stack'],
-        crisp: "Core stack: Python (Pandas, NumPy, Matplotlib, Scikit-learn), Oracle SQL (Joins, CTEs, Window Functions), Power BI (DAX, Power Query), Excel, Flutter, Firebase, and Git.",
-        deep: "Ajay's technical stack spans three areas: Programming & SQL (Python, Pandas, NumPy, Matplotlib, Scikit-learn, Oracle SQL Joins/Subqueries/CTEs/Window Functions/Query Optimization), Analytics & ML (EDA, Statistical Analysis, A/B Testing, Regression, Classification, Feature Engineering), and BI/Tools (Power BI DAX & Power Query, Excel Pivot/XLOOKUP, ETL Pipelines, Jupyter, Flutter, Firebase, Git/GitHub)."
-      },
-      {
-        keys: ['hire', 'why'],
-        crisp: "He delivers immediate, measurable impact: 60% faster data prep at Q Spider, 100% SQL accuracy on his AI BI tool, and real Agile engineering experience from his B.Tech mobile app internship.",
-        deep: "Ajay bridges software engineering discipline with practical data analytics. He cut manual data preparation time by 60% using Python automation at Q Spider, achieved 100% SQL execution accuracy on his AI-Powered BI tool, and brings proven Agile, Git, and relational database optimization experience from his B.Tech mobile app development internship."
-      }
-    ];
-
-    let lastAIQuestion = '';
-    let lastAIAnswer = '';
-
-    function getLocalFallbackAnswer(q, isDeep) {
-      const lower = q.toLowerCase();
-      for (const item of LOCAL_AI_FALLBACKS) {
-        if (item.keys.some(k => lower.includes(k))) return isDeep ? item.deep : item.crisp;
-      }
-      return isDeep
-        ? "Ajay Kumar Sidam is a 2026 B.Tech CSE graduate in Hyderabad with real internships at Black Bucks & Sandspace Technology (Mobile App Dev) and Q Spider (Python & Data Science, 60% faster data prep), plus 2 production projects: an AI BI & SQL Tool (100% accuracy) and a Flutter GPS Food Donation App."
-        : "Ajay Kumar Sidam is a Data Analyst & Junior Data Scientist (Python, SQL, Power BI, ML) in Hyderabad with internships at Q Spider and Black Bucks & Sandspace Technology.";
-    }
-
-    async function callGeminiWithBackoff(question, isDeep) {
-      const apiKey = "";
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{ parts: [{ text: question }] }],
-        systemInstruction: { parts: [{ text: buildSystemPrompt(isDeep) }] }
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = parseFloat(document.getElementById('ai-speed').value || '1.0');
+      const vis = document.getElementById('voice-visualizer');
+      const lbl = document.getElementById('ai-status-label');
+      utter.onstart = () => {
+        vis.classList.add('voice-speaking');
+        lbl.textContent = 'Speaking live...';
       };
-      const delays = [800, 1600];
-      for (let i = 0; i <= delays.length; i++) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error('API status ' + res.status);
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) return text.replace(/\*\*/g, '').trim();
-        } catch (err) {
-          if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
-        }
-      }
-      return getLocalFallbackAnswer(question, isDeep);
+      utter.onend = () => {
+        vis.classList.remove('voice-speaking');
+        lbl.textContent = 'Ready • Click a prompt above';
+      };
+      window.speechSynthesis.speak(utter);
     }
 
-    async function askAjayAI(question) {
-      lastAIQuestion = question;
-      const deep = isDeepRequest(question);
-      const modeTag = deep ? 'Deep Dive' : 'Crisp';
+    function stopSpeaking() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('voice-visualizer').classList.remove('voice-speaking');
+      document.getElementById('ai-status-label').textContent = 'Stopped';
+    }
+
+    function replayLastAIResponse() {
+      speakText(lastAIResponse);
+    }
+
+    function askAjayAI(question) {
       document.getElementById('ai-question-input').value = question;
-      document.getElementById('ai-active-q').textContent = `Q: ${question} • [${modeTag}]`;
-      document.getElementById('ai-answer-box').innerHTML = `<span class="font-mono text-xs text-accent animate-pulse">Fetching ${modeTag.toLowerCase()} answer...</span>`;
-      stopSpeaking();
-
-      const answer = await callGeminiWithBackoff(question, deep);
-      lastAIAnswer = answer;
-      document.getElementById('ai-answer-box').textContent = answer;
-
+      const answer = getAIAnswer(question);
+      lastAIResponse = answer;
+      document.getElementById('ai-response-text').textContent = answer;
       if (document.getElementById('ai-autospeak').checked) {
         speakText(answer);
       }
@@ -1430,482 +926,163 @@
 
     function handleCustomAIQuestion(e) {
       e.preventDefault();
-      const q = document.getElementById('ai-question-input').value.trim();
-      if (q) askAjayAI(q);
-    }
-
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Voice synthesis not supported in this browser.');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = parseFloat(document.getElementById('ai-speed').value || '1.0');
-      utter.onstart = () => {
-        document.getElementById('voice-waveform').classList.add('voice-speaking');
-        document.getElementById('voice-orb').classList.add('voice-orb-pulse');
-        document.getElementById('voice-status').textContent = 'Speaking Live...';
-      };
-      utter.onend = utter.onerror = () => {
-        document.getElementById('voice-waveform').classList.remove('voice-speaking');
-        document.getElementById('voice-orb').classList.remove('voice-orb-pulse');
-        document.getElementById('voice-status').textContent = 'Ready to Speak';
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    function stopSpeaking() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.getElementById('voice-waveform').classList.remove('voice-speaking');
-      document.getElementById('voice-orb').classList.remove('voice-orb-pulse');
-      document.getElementById('voice-status').textContent = 'Ready to Speak';
-    }
-
-    function replayLastAnswer() {
-      if (lastAIAnswer) speakText(lastAIAnswer);
-      else speakText(document.getElementById('ai-answer-box').textContent);
+      const val = document.getElementById('ai-question-input').value.trim();
+      if (val) askAjayAI(val);
     }
 
     function startVoiceInput() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showToast('Voice input not supported in this browser. Please type your question.');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert('Voice microphone input is supported in Chrome or Edge.');
         return;
       }
-      const rec = new SR();
+      const rec = new SpeechRec();
       rec.lang = 'en-IN';
-      rec.onstart = () => showToast('Listening... Speak your question now.');
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
+      document.getElementById('ai-status-label').textContent = 'Listening... speak now';
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
         askAjayAI(transcript);
       };
-      rec.onerror = () => showToast('Could not capture voice. Please try again.');
       rec.start();
     }
 
-    function forwardQuestionToAjay() {
-      const q = lastAIQuestion || document.getElementById('ai-question-input').value.trim() || 'General inquiry from portfolio';
-      document.getElementById('msg-body').value = `Question asked to Ajay AI: "${q}"\n\nPlease follow up with me regarding this.`;
-      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      showToast('Question loaded into Direct Contact form!');
+    // 3. Interactive SQL Demo
+    function runDemoSQL() {
+      document.getElementById('sql-demo-output').innerHTML =
+        'Executed in 14ms • 4 Regions Returned | Top: South Zone (1,420 orders • ₹18.4L) • 100% Accuracy';
     }
 
-    // ==========================================
-    // 4. TWO REAL CASE-STUDY SIMULATORS
-    // ==========================================
-    function switchCaseStudy(num) {
-      document.getElementById('case-study-1').classList.toggle('hidden', num !== 1);
-      document.getElementById('case-study-2').classList.toggle('hidden', num !== 2);
-      const t1 = document.getElementById('tab-case-1');
-      const t2 = document.getElementById('tab-case-2');
-      if (num === 1) {
-        t1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-accent-gradient text-slate-950 cursor-pointer';
-        t2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-theme text-theme-secondary hover:text-accent cursor-pointer';
-        t2.style.background = 'var(--bg-secondary)';
-      } else {
-        t2.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-accent-gradient text-slate-950 cursor-pointer';
-        t1.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-theme text-theme-secondary hover:text-accent cursor-pointer';
-        t1.style.background = 'var(--bg-secondary)';
-        drawFoodMap();
-      }
-    }
-
-    // Case Study 1: SQL BI Simulator
-    let biChartInst = null, radarChartInst = null, activeSQLKey = 'revenue', currentRawSQL = '';
-    const sqlPresets = {
-      revenue: {
-        q: 'Show monthly revenue growth by region', title: 'Monthly Revenue Growth by Region', time: '38 ms', type: 'line',
-        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-        series: [{ label: 'South India ($K)', data: [120, 138, 152, 169, 188, 214] }, { label: 'West India ($K)', data: [98, 110, 121, 135, 149, 168] }],
-        sql: `-- Validated CTE + Window Function (100% Accuracy)\nWITH monthly_sales AS (\n  SELECT DATE_TRUNC('month', order_date) AS m, region, SUM(net_revenue) AS rev\n  FROM fact_orders WHERE order_date >= '2026-01-01' GROUP BY 1, 2\n)\nSELECT m, region, rev,\n       ROUND((rev - LAG(rev) OVER (PARTITION BY region ORDER BY m)) / NULLIF(LAG(rev) OVER (PARTITION BY region ORDER BY m),0)*100, 2) AS mom_pct\nFROM monthly_sales ORDER BY m, region;`
-      },
-      customers: {
-        q: 'Top 5 customers by lifetime value', title: 'Top 5 Customers by Lifetime Value (LTV)', time: '29 ms', type: 'bar',
-        labels: ['Apex Retail', 'Nova Logistics', 'Zenith FinTech', 'Vertex Health', 'Orion Cloud'],
-        series: [{ label: 'LTV ($K)', data: [248, 212, 189, 164, 142] }],
-        sql: `-- Top 5 Enterprise Accounts (DENSE_RANK)\nWITH ltv AS (\n  SELECT c.customer_name, SUM(o.net_revenue) AS total_ltv\n  FROM dim_customers c INNER JOIN fact_orders o ON c.customer_id = o.customer_id\n  GROUP BY 1\n)\nSELECT customer_name, total_ltv, DENSE_RANK() OVER (ORDER BY total_ltv DESC) AS rnk\nFROM ltv LIMIT 5;`
-      },
-      churn: {
-        q: 'Identify churn risk segments', title: 'Predicted Churn Risk by Tenure (%)', time: '44 ms', type: 'bar',
-        labels: ['0-3 Mos', '3-6 Mos', '6-12 Mos', '12+ Mos'],
-        series: [{ label: 'Churn Risk (%)', data: [34.2, 22.8, 14.5, 6.1] }],
-        sql: `-- Churn Risk Segmentation\nSELECT CASE WHEN tenure_months < 3 THEN '0-3 Mos' WHEN tenure_months < 6 THEN '3-6 Mos'\n            WHEN tenure_months < 12 THEN '6-12 Mos' ELSE '12+ Mos' END AS segment,\n       ROUND(AVG(churn_probability)*100, 1) AS churn_pct\nFROM ml_churn_predictions GROUP BY 1 ORDER BY churn_pct DESC;`
-      }
-    };
-
-    function highlightSQL(sql) {
-      return sql.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-        .replace(/(--.*)/g, '<span class="sql-cmt">$1</span>')
-        .replace(/('[^']*')/g, '<span class="sql-str">$1</span>')
-        .replace(/\b(WITH|SELECT|FROM|WHERE|GROUP BY|ORDER BY|INNER JOIN|ON|AS|CASE|WHEN|THEN|ELSE|END|OVER|PARTITION BY|DESC|LIMIT)\b/g, '<span class="sql-kw">$1</span>')
-        .replace(/\b(SUM|AVG|ROUND|LAG|DENSE_RANK|DATE_TRUNC|NULLIF)\b/g, '<span class="sql-fn">$1</span>');
-    }
-
-    function getThemeColors() {
-      const s = getComputedStyle(document.documentElement);
-      return { accent: s.getPropertyValue('--accent').trim(), accent2: s.getPropertyValue('--accent-2').trim(), muted: s.getPropertyValue('--text-muted').trim(), sec: s.getPropertyValue('--text-secondary').trim() };
-    }
-
-    function renderSQLSim(key) {
-      activeSQLKey = key;
-      const cfg = sqlPresets[key], c = getThemeColors();
-      currentRawSQL = cfg.sql;
-      document.getElementById('sql-output').innerHTML = highlightSQL(cfg.sql);
-      document.getElementById('stat-time').textContent = cfg.time;
-      document.getElementById('chart-title').textContent = cfg.title;
-      if (biChartInst) biChartInst.destroy();
-      biChartInst = new Chart(document.getElementById('biChart'), {
-        type: cfg.type,
-        data: {
-          labels: cfg.labels,
-          datasets: cfg.series.map((s, i) => ({
-            label: s.label, data: s.data,
-            borderColor: i === 0 ? c.accent : c.accent2,
-            backgroundColor: cfg.type === 'line' ? (i === 0 ? c.accent + '25' : c.accent2 + '20') : (i === 0 ? c.accent : c.accent2),
-            tension: 0.35, fill: cfg.type === 'line', borderRadius: 8
-          }))
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: c.sec } } },
-          scales: { x: { ticks: { color: c.muted }, grid: { color: 'rgba(148,163,184,0.1)' } }, y: { ticks: { color: c.muted }, grid: { color: 'rgba(148,163,184,0.1)' } } }
-        }
-      });
-    }
-
-    function runSQLPreset(k) { document.getElementById('nl-query-input').value = sqlPresets[k].q; renderSQLSim(k); showToast('SQL validated & executed!'); }
-    function handleCustomSQL(e) {
-      e.preventDefault();
-      const q = document.getElementById('nl-query-input').value.toLowerCase();
-      if (q.includes('customer') || q.includes('ltv') || q.includes('top')) renderSQLSim('customers');
-      else if (q.includes('churn') || q.includes('risk')) renderSQLSim('churn');
-      else renderSQLSim('revenue');
-      showToast('Natural language translated to validated SQL!');
-    }
-    function copyGeneratedSQL() { copyToClipboard(currentRawSQL, 'SQL copied!'); }
-
-    // Skill Radar Chart
-    function renderRadarChart() {
-      const c = getThemeColors();
-      if (radarChartInst) radarChartInst.destroy();
-      radarChartInst = new Chart(document.getElementById('radarChart'), {
+    // 4. Skills Radar Chart
+    const radarCtx = document.getElementById('skillsRadarChart');
+    if (radarCtx) {
+      new Chart(radarCtx, {
         type: 'radar',
         data: {
-          labels: ['Python & ML', 'SQL & DB Opt.', 'Power BI & Excel', 'Flutter & Firebase', 'Cloud & Git'],
-          datasets: [{ label: 'Proficiency', data: [92, 95, 90, 86, 84], borderColor: c.accent2, backgroundColor: c.accent2 + '30', pointBackgroundColor: c.accent }]
+          labels: ['Python & Pandas', 'SQL & Databases', 'Power BI & DAX', 'Machine Learning', 'ETL Automation', 'Flutter & Apps'],
+          datasets: [{
+            label: 'Proficiency Index',
+            data: [92, 94, 88, 84, 90, 82],
+            backgroundColor: 'rgba(56, 189, 248, 0.2)',
+            borderColor: '#38bdf8',
+            pointBackgroundColor: '#10b981',
+            borderWidth: 2
+          }]
         },
         options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(148,163,184,0.15)' }, angleLines: { color: 'rgba(148,163,184,0.15)' }, pointLabels: { color: c.sec, font: { size: 11 } } } }
+          scales: {
+            r: {
+              min: 0, max: 100,
+              ticks: { display: false },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' },
+              pointLabels: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 11 } }
+            }
+          },
+          plugins: { legend: { display: false } }
         }
       });
     }
 
-    // Case Study 2: Food Donation Hyderabad GPS Map Simulator
-    let foodStep = 1;
-    const foodNotifications = [
-      '',
-      '[Donor Posted] 25 fresh meal packs available at Madhapur. Scanning nearby verified receivers...',
-      '[Receiver Matched] Hitech City NGO Shelter accepted pickup (3.8 km away).',
-      '[Live GPS Tracking] Volunteer en route via Cyber Towers Rd. Live ETA: 6 mins.',
-      '[Pickup Completed] 25 meal packs delivered safely! Firebase confirmation logged.'
-    ];
-
-    function drawFoodMap() {
-      const cvs = document.getElementById('food-map-canvas');
-      if (!cvs) return;
-      cvs.width = cvs.offsetWidth || 500;
-      cvs.height = cvs.offsetHeight || 300;
-      const g = cvs.getContext('2d');
-      const w = cvs.width, h = cvs.height;
-
-      // Dark map grid
-      g.fillStyle = '#07101f';
-      g.fillRect(0, 0, w, h);
-      g.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-      g.lineWidth = 1;
-      for (let x = 0; x < w; x += 35) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
-      for (let y = 0; y < h; y += 35) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-
-      const donor = { x: w * 0.22, y: h * 0.68 };
-      const receiver = { x: w * 0.78, y: h * 0.28 };
-      const mid = { x: w * 0.52, y: h * 0.52 };
-
-      // Route path
-      if (foodStep >= 2) {
-        g.beginPath();
-        g.moveTo(donor.x, donor.y);
-        g.quadraticCurveTo(mid.x, mid.y, receiver.x, receiver.y);
-        g.strokeStyle = foodStep === 4 ? '#10b981' : '#38bdf8';
-        g.lineWidth = 3.5;
-        g.setLineDash(foodStep === 4 ? [] : [8, 6]);
-        g.stroke();
-        g.setLineDash([]);
-      }
-
-      // Donor Node
-      g.beginPath(); g.arc(donor.x, donor.y, 10, 0, Math.PI * 2); g.fillStyle = '#f59e0b'; g.fill();
-      g.fillStyle = '#f8fafc'; g.font = 'bold 11px JetBrains Mono'; g.fillText('DONOR (Madhapur)', donor.x - 35, donor.y + 24);
-
-      // Receiver Node
-      g.beginPath(); g.arc(receiver.x, receiver.y, 10, 0, Math.PI * 2); g.fillStyle = '#10b981'; g.fill();
-      g.fillStyle = '#f8fafc'; g.fillText('RECEIVER (Hitech City)', receiver.x - 75, receiver.y - 16);
-
-      // Moving GPS Marker on Step 3
-      if (foodStep === 3) {
-        g.beginPath(); g.arc(mid.x, mid.y - 4, 8, 0, Math.PI * 2); g.fillStyle = '#38bdf8'; g.fill();
-        g.fillStyle = '#38bdf8'; g.fillText('LIVE GPS', mid.x - 24, mid.y - 16);
-      }
+    // 5. Navigation & Modals
+    function scrollToAI() {
+      document.getElementById('ai-concierge').scrollIntoView({ behavior: 'smooth' });
     }
-
-    function updateFoodStepUI() {
-      for (let i = 1; i <= 4; i++) {
-        const el = document.getElementById(`fstep-${i}`);
-        if (i <= foodStep) {
-          el.classList.remove('opacity-60');
-          el.classList.add('border-sky-400/60', 'bg-sky-500/10');
-        } else {
-          el.classList.add('opacity-60');
-          el.classList.remove('border-sky-400/60', 'bg-sky-500/10');
-        }
-      }
-      document.getElementById('firebase-notif-text').textContent = foodNotifications[foodStep];
-      document.getElementById('gps-distance').textContent = foodStep === 4 ? '0.0 km' : foodStep === 3 ? '1.6 km' : '3.8 km';
-      document.getElementById('gps-eta').textContent = foodStep === 4 ? 'Arrived' : foodStep === 3 ? '5 min' : '11 min';
-      drawFoodMap();
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
     }
-
-    function advanceFoodSimStep() {
-      foodStep = foodStep < 4 ? foodStep + 1 : 1;
-      updateFoodStepUI();
-      showToast(`Food App Sim: Step ${foodStep}/4`);
+    function toggleOwnerStudio() {
+      document.getElementById('owner-studio-modal').classList.toggle('hidden');
     }
-    function resetFoodSim() { foodStep = 1; updateFoodStepUI(); }
-
-    // ==========================================
-    // 5. DIRECT MESSAGE DELIVERY & OWNER INBOX
-    // ==========================================
-    function getInbox() {
-      try { return JSON.parse(localStorage.getItem('ajay_owner_inbox') || '[]'); } catch { return []; }
-    }
-
-    function renderInbox() {
-      const list = getInbox();
-      document.getElementById('inbox-count').textContent = list.length;
-      const el = document.getElementById('inbox-list');
-      if (!list.length) {
-        el.innerHTML = `<p class="text-xs text-theme-muted">No visitor messages yet.</p>`;
-        return;
-      }
-      el.innerHTML = list.map(m => `
-        <div class="p-3 rounded-xl border border-theme text-xs space-y-1" style="background: var(--bg-secondary);">
-          <div class="flex justify-between font-bold text-theme-primary"><span>${m.name}</span><span class="text-[10px] font-mono text-theme-muted">${m.time}</span></div>
-          <div class="font-mono text-[11px] text-accent">${m.email} • ${m.type}</div>
-          <p class="text-theme-secondary">${m.body}</p>
-        </div>
-      `).join('');
-    }
-
-    async function handleDirectMessage(e) {
-      e.preventDefault();
-      const name = document.getElementById('msg-name').value.trim();
-      const email = document.getElementById('msg-email').value.trim();
-      const type = document.getElementById('msg-type').value;
-      const body = document.getElementById('msg-body').value.trim();
-
-      const entry = { name, email, type, body, time: new Date().toLocaleString() };
-      const inbox = getInbox();
-      inbox.unshift(entry);
-      localStorage.setItem('ajay_owner_inbox', JSON.stringify(inbox));
-      renderInbox();
-
-      // Optional silent webhook delivery
-      const webhook = localStorage.getItem('ajay_webhook_url');
-      if (webhook) {
-        try {
-          await fetch(webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) });
-          showToast('Message silently forwarded to Ajay!');
-        } catch {}
-      }
-
-      // Populate 1-click Email & WhatsApp dispatch links
-      const subj = encodeURIComponent(`[Portfolio Inquiry] ${type} from ${name}`);
-      const fullText = encodeURIComponent(`Hi Ajay,\n\nName: ${name}\nContact: ${email}\nType: ${type}\n\nMessage:\n${body}`);
-      document.getElementById('dispatch-mailto').href = `mailto:ajaykumarsidagam@gmail.com?subject=${subj}&body=${fullText}`;
-      document.getElementById('dispatch-whatsapp').href = `https://wa.me/919492156628?text=${fullText}`;
-      document.getElementById('direct-dispatch-bar').classList.remove('hidden');
-
-      showToast('Message saved to Inbox! Click Email or WhatsApp to send directly.');
-    }
-
-    function saveWebhookUrl() {
-      const url = document.getElementById('webhook-url-input').value.trim();
-      localStorage.setItem('ajay_webhook_url', url);
-      showToast('Silent email endpoint saved!');
-    }
-
-    function exportInboxJSON() {
-      const blob = new Blob([JSON.stringify(getInbox(), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'ajay_portfolio_inbox.json'; a.click();
-    }
-
-    function clearInbox() {
-      localStorage.removeItem('ajay_owner_inbox');
-      renderInbox();
-      showToast('Inbox cleared.');
-    }
-
-    // ==========================================
-    // 6. OWNER STUDIO, CLI TERMINAL & COMMAND PALETTE
-    // ==========================================
-    function toggleOwnerStudio(tab) {
-      document.getElementById('owner-studio').classList.remove('translate-x-full');
-      document.getElementById('studio-backdrop').classList.remove('hidden');
-      if (tab) switchStudioTab(tab);
-    }
-    function closeOwnerStudio() {
-      document.getElementById('owner-studio').classList.add('translate-x-full');
-      document.getElementById('studio-backdrop').classList.add('hidden');
-    }
-    function switchStudioTab(tab) {
-      ['visuals', 'assets', 'inbox'].forEach(t => {
-        document.getElementById(`spanel-${t}`).classList.toggle('hidden', t !== tab);
-        const b = document.getElementById(`stab-${t}`);
-        if (t === tab) { b.className = 'py-2 rounded-xl font-bold bg-accent-gradient text-slate-950 cursor-pointer'; b.style.background = ''; }
-        else { b.className = 'py-2 rounded-xl border border-theme text-theme-secondary cursor-pointer'; b.style.background = 'var(--bg-secondary)'; }
-      });
-    }
-
     function setThemeMode(mode) {
-      document.documentElement.classList.toggle('dark', mode === 'dark');
-      document.documentElement.classList.toggle('light', mode === 'light');
-      renderSQLSim(activeSQLKey); renderRadarChart();
+      document.documentElement.classList.remove('dark', 'light');
+      document.documentElement.classList.add(mode);
     }
-    function setAccentTheme(a) { document.documentElement.setAttribute('data-accent', a); renderSQLSim(activeSQLKey); renderRadarChart(); }
-    function setPortraitFrame(f) {
-      const c = document.getElementById('portrait-card');
-      c.classList.remove('frame-painterly', 'frame-neon', 'frame-vignette', 'frame-glass');
-      c.classList.add(`frame-${f}`);
+    function setAccent(accent) {
+      document.documentElement.setAttribute('data-accent', accent);
     }
-    function setGlowIntensity(v) { document.documentElement.style.setProperty('--glow-intensity', v / 100); document.getElementById('glow-val').textContent = v + '%'; }
-    let constellationOn = true;
-    function toggleConstellation(on) { constellationOn = on; document.getElementById('constellation-canvas').style.opacity = on ? '0.7' : '0'; }
-
-    // Interactive CLI Terminal
+    function openResumePreviewModal() {
+      document.getElementById('resume-modal').classList.remove('hidden');
+    }
+    function closeResumePreviewModal() {
+      document.getElementById('resume-modal').classList.add('hidden');
+    }
     function openTerminalModal() {
-      document.getElementById('terminal-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('terminal-input').focus(), 50);
+      document.getElementById('cli-modal').classList.remove('hidden');
+      document.getElementById('cli-input').focus();
     }
-    function closeTerminalModal() { document.getElementById('terminal-modal').classList.add('hidden'); }
-
-    function handleTerminalCommand(e) {
-      e.preventDefault();
-      const inp = document.getElementById('terminal-input');
-      const cmd = inp.value.trim().toLowerCase();
-      const out = document.getElementById('terminal-output');
-      if (!cmd) return;
-      inp.value = '';
-      if (cmd === 'clear') { out.innerHTML = ''; return; }
-
-      const responses = {
-        help: 'Commands: whoami, internships, projects, skills, certs, resume, voice, contact, clear',
-        whoami: 'Ajay Kumar Sidam | Data Analyst & Junior Data Scientist | 2026 B.Tech CSE (JNTUK, 7.0 CGPA) | Hyderabad, IN',
-        internships: '1) Python & Data Science Intern @ Q Spider (Jun 2026–Present) — 60% data prep time cut.\n2) Software Engineer (Mobile App Dev - B.Tech Internship) @ Black Bucks & Sandspace Tech (May 2025–Mar 2026).',
-        projects: '1) AI-Powered BI & SQL Analytics Tool (Python, SQL, Power BI) — 100% SQL accuracy.\n2) Location-Based Food Donation App (Flutter, Firebase, Google Maps API).',
-        skills: 'Python, Pandas, NumPy, Matplotlib, Scikit-learn, Oracle SQL (CTEs, Window Functions), Power BI (DAX), Excel, Flutter, Firebase, Git.',
-        certs: 'IBM Data Science Professional | NASSCOM EDA | NPTEL Cloud Computing | NPTEL IoT.',
-        resume: 'Opening Resume Preview...',
-        voice: 'Jumping to Ask Ajay AI Voice Concierge...',
-        contact: 'Email: ajaykumarsidagam@gmail.com | WhatsApp/Phone: +91-9492156628'
-      };
-
-      const reply = responses[cmd] || `Command not found: ${cmd}. Type "help".`;
-      out.innerHTML += `<div class="text-sky-400">ajay@cli:~$ ${cmd}</div><div class="text-slate-200 whitespace-pre-line">${reply}</div>`;
-      out.scrollTop = out.scrollHeight;
-      if (cmd === 'resume') { closeTerminalModal(); openResumePreviewModal(); }
-      if (cmd === 'voice') { closeTerminalModal(); scrollToAI(); }
+    function closeTerminalModal() {
+      document.getElementById('cli-modal').classList.add('hidden');
     }
-
-    // Command Palette (Ctrl+K)
-    const paletteCmds = [
-      { label: 'Ask Ajay AI (Voice Concierge)', action: () => scrollToAI() },
-      { label: 'Download Real Resume (PDF)', action: () => downloadRealResume() },
-      { label: 'Open Owner Studio (Upload PDF / Photo)', action: () => toggleOwnerStudio('assets') },
-      { label: 'Open Interactive CLI Terminal (>_)', action: () => openTerminalModal() },
-      { label: 'Launch Case Study 1: AI BI & SQL Tool', action: () => { switchCaseStudy(1); location.href = '#case-studies'; } },
-      { label: 'Launch Case Study 2: Food Donation GPS App', action: () => { switchCaseStudy(2); location.href = '#case-studies'; } },
-      { label: 'Copy Email (ajaykumarsidagam@gmail.com)', action: () => copyToClipboard('ajaykumarsidagam@gmail.com', 'Email copied!') }
-    ];
-
-    function renderCommands(q = '') {
-      const list = document.getElementById('cmd-list');
-      list.innerHTML = paletteCmds.filter(c => c.label.toLowerCase().includes(q.toLowerCase())).map((c, i) => `
-        <button onclick="closeCommandPalette(); paletteCmds[${paletteCmds.indexOf(c)}].action();" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm text-theme-secondary hover:text-theme-primary hover:bg-sky-500/10 cursor-pointer">${c.label}</button>
-      `).join('');
+    function openCommandPalette() {
+      openTerminalModal();
     }
-    function openCommandPalette() { document.getElementById('cmd-palette').classList.remove('hidden'); renderCommands(''); setTimeout(() => document.getElementById('cmd-input').focus(), 40); }
-    function closeCommandPalette() { document.getElementById('cmd-palette').classList.add('hidden'); }
-
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
-      else if (e.key === 'Escape') { closeCommandPalette(); closeTerminalModal(); closeResumePreviewModal(); closeOwnerStudio(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openTerminalModal();
+      }
     });
 
-    // ==========================================
-    // 7. NEURAL CONSTELLATION CANVAS
-    // ==========================================
-    const cCanvas = document.getElementById('constellation-canvas');
-    const cCtx = cCanvas.getContext('2d');
-    let nodes = [];
-    function resizeConstellation() {
-      cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight;
-      nodes = Array.from({ length: Math.min(55, Math.floor((cCanvas.width * cCanvas.height) / 24000)) }, () => ({
-        x: Math.random() * cCanvas.width, y: Math.random() * cCanvas.height,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
-      }));
+    function handleCLICommand(e) {
+      e.preventDefault();
+      const input = document.getElementById('cli-input');
+      const out = document.getElementById('cli-output');
+      const cmd = input.value.trim().toLowerCase();
+      input.value = '';
+      if (!cmd) return;
+      let res = 'Unknown command. Try: help, skills, projects, hire';
+      if (cmd === 'help') res = 'Commands: skills | projects | hire | clear';
+      else if (cmd === 'skills') res = 'Python, SQL, Power BI, Pandas, NumPy, Machine Learning, Flutter/Dart';
+      else if (cmd === 'projects') res = '1) AI-Powered BI & SQL Tool (100% accuracy)  2) Flutter GPS Food Donation App';
+      else if (cmd === 'hire') res = 'Ajay Kumar Sidam — Hyderabad, IN | Open to Data Analyst & Junior Data Scientist roles.';
+      else if (cmd === 'clear') { out.innerHTML = ''; return; }
+      out.innerHTML += `<div><span class="text-sky-400">$ ${cmd}</span><br/>${res}</div>`;
+      out.scrollTop = out.scrollHeight;
     }
-    window.addEventListener('resize', () => { resizeConstellation(); drawFoodMap(); });
+
+    // 6. Subtle Neural Constellation Canvas
+    const canvas = document.getElementById('constellation-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4
+      });
+    }
     function animateConstellation() {
-      if (constellationOn) {
-        cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
-        for (let i = 0; i < nodes.length; i++) {
-          const p = nodes[i]; p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > cCanvas.width) p.vx *= -1;
-          if (p.y < 0 || p.y > cCanvas.height) p.vy *= -1;
-          cCtx.beginPath(); cCtx.arc(p.x, p.y, 1.5, 0, Math.PI * 2); cCtx.fillStyle = `rgba(${rgb},0.5)`; cCtx.fill();
-          for (let j = i + 1; j < nodes.length; j++) {
-            const d = Math.hypot(p.x - nodes[j].x, p.y - nodes[j].y);
-            if (d < 125) { cCtx.beginPath(); cCtx.moveTo(p.x, p.y); cCtx.lineTo(nodes[j].x, nodes[j].y); cCtx.strokeStyle = `rgba(${rgb},${(1 - d / 125) * 0.2})`; cCtx.stroke(); }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      particles.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = p.x - particles[j].x;
+          const dy = p.y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.15 * (1 - dist / 120)})`;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
           }
         }
-      }
+      });
       requestAnimationFrame(animateConstellation);
     }
-
-    // ==========================================
-    // 8. INITIALIZE ON WINDOW LOAD
-    // ==========================================
-    window.onload = async function () {
-      try {
-        const savedPhoto = await dbGet('portrait');
-        if (savedPhoto) applyPortraitUrl(savedPhoto);
-        cachedResumeBlob = await dbGet('resumeBlob');
-        cachedResumeMeta = await dbGet('resumeMeta');
-        updateResumeUI();
-      } catch (e) {}
-
-      const savedHook = localStorage.getItem('ajay_webhook_url');
-      if (savedHook) document.getElementById('webhook-url-input').value = savedHook;
-      renderInbox();
-      resizeConstellation();
-      animateConstellation();
-      renderSQLSim('revenue');
-      renderRadarChart();
-    };
+    animateConstellation();
   </script>
 </body>
 </html>
